@@ -78,6 +78,18 @@
                                 <form id="ajax-contact-form" action="/contact/submit" method="post" enctype="multipart/form-data" t-if="not submitted" onsubmit="return validateContactForm(this);">
                                     <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                                     <input type="hidden" name="redirect_url" value="/contact?submitted=1"/>
+                                    
+                                    <!-- CAPTCHA Error Message -->
+                                    <div t-if="captcha_error" class="alert alert-danger mb-3 py-2" role="alert">
+                                        <i class="fa fa-exclamation-triangle me-2"></i> Security verification failed. Please try again.
+                                    </div>
+
+                                    <!-- Honeypot field (Bot spam protection) -->
+                                    <div style="position: absolute; left: -9999px;" aria-hidden="true">
+                                        <label for="company_website">Website</label>
+                                        <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off"/>
+                                    </div>
+
                                     <div class="row g-2">
                                         <!-- Name -->
                                         <div class="col-md-12">
@@ -121,6 +133,13 @@
                                                 <!-- Preview Container -->
                                                 <div id="file-preview-container" class="mt-3 d-flex flex-wrap gap-2"></div>
                                             </div>
+                                        </div>
+
+                                        <!-- Cloudflare Turnstile Widget -->
+                                        <t t-set="turnstile_site_key" t-value="request.env['ir.config_parameter'].sudo().get_param('cf.turnstile_site_key')"/>
+                                        <div t-if="turnstile_site_key" class="col-12 mt-3 d-flex justify-content-center">
+                                            <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async="async" defer="defer"></script>
+                                            <div class="cf-turnstile" t-att-data-sitekey="turnstile_site_key" data-action="portfolio_contact" data-response-field-name="turnstile_captcha"></div>
                                         </div>
 
                                         <!-- Submit -->

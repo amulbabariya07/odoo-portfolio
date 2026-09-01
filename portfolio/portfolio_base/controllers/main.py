@@ -1,5 +1,6 @@
 from odoo import http
 from odoo.http import request
+from odoo.exceptions import UserError, ValidationError
 
 class PortfolioController(http.Controller):
 
@@ -18,6 +19,7 @@ class PortfolioController(http.Controller):
         return request.render('portfolio_base.portfolio_contact_page', {
             'profile': profile,
             'submitted': kw.get('submitted', False),
+            'captcha_error': kw.get('error') == 'captcha',
         })
 
     @http.route('/contact/submit', type='http', auth="public", methods=['POST'], website=True, csrf=True)
@@ -27,6 +29,20 @@ class PortfolioController(http.Controller):
         
         redirect_url = kw.get('redirect_url', '/contact?submitted=1')
         error_url = kw.get('redirect_url', '/contact').replace('?submitted=1', '').replace('submitted=1', '')
+
+        # Honeypot Check (Bot Spam Protection)
+        if kw.get('company_website'):
+            print("SPAM BOT DETECTED (Honeypot filled)!")
+            # Silently redirect to success page to trick the bot
+            return request.redirect(redirect_url)
+
+        # Cloudflare Turnstile / reCAPTCHA Validation
+        try:
+            request.env['ir.http']._verify_request_recaptcha_token('portfolio_contact')
+        except (UserError, ValidationError) as e:
+            print("CAPTCHA VALIDATION FAILED:", str(e))
+            # Redirect back with error
+            return request.redirect(error_url + "?error=captcha")
 
         if not kw.get('name') or not kw.get('description') or (not kw.get('email') and not kw.get('phone')):
             print("ERROR: Required fields missing!")
