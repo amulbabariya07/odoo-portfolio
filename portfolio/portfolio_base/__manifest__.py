@@ -1,11 +1,12 @@
 {
     'name': 'Portfolio Base',
     'version': '1.0',
+    'author': 'Amul Babariya',
     'category': 'Website',
     'summary': 'Personal Portfolio Theme for Home Page',
     'description': """
-        Provides a responsive white-background portfolio for the main website route (/).
-        Features custom CSS separated from HTML.
+        Provides a Mone-inspired responsive dark-theme personal portfolio for the main website route (/).
+        Features separated external CSS and JS modules with scoped unique classes and IDs.
     """,
     'depends': ['website', 'mail'],
     'data': [
@@ -18,13 +19,33 @@
         'views/portfolio_skill_views.xml',
         'views/portfolio_language_views.xml',
         'views/portfolio_contact_views.xml',
+        'views/portfolio_mone_views.xml',
         'views/portfolio_templates.xml',
         'views/portfolio_contact_templates.xml',
     ],
     'assets': {
         'web.assets_frontend': [
+            'portfolio_base/static/lib/fonts/mone_fonts.css',
+            'portfolio_base/static/lib/bootstrap-icons/bootstrap-icons.min.css',
+            'portfolio_base/static/lib/swiper/swiper-bundle.min.css',
+            'portfolio_base/static/lib/magnific-popup/magnific-popup.min.css',
+            'portfolio_base/static/src/css/mone_base.css',
+            'portfolio_base/static/src/css/mone_sections.css',
+            'portfolio_base/static/src/css/mone_animations.css',
+            'portfolio_base/static/src/css/mone_hero_v2.css',
+            'portfolio_base/static/src/css/mone_works.css',
             'portfolio_base/static/src/css/portfolio.css',
             'portfolio_base/static/src/css/portfolio_contact.css',
+            'portfolio_base/static/lib/magnific-popup/jquery.magnific-popup.min.js',
+            'portfolio_base/static/lib/swiper/swiper-bundle.min.js',
+            'portfolio_base/static/lib/gmaps/gmaps.min.js',
+            'portfolio_base/static/src/js/mone_preloader_cursor.js',
+            'portfolio_base/static/src/js/mone_navigation.js',
+            'portfolio_base/static/src/js/mone_sliders.js',
+            'portfolio_base/static/src/js/contact_guard.js',
+            'portfolio_base/static/src/js/mone_contact.js',
+            'portfolio_base/static/src/js/mone_animations.js',
+            'portfolio_base/static/src/js/mone_works_showcase.js',
             'portfolio_base/static/src/js/portfolio.js',
         ],
     },

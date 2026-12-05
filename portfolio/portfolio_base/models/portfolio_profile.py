@@ -17,6 +17,19 @@ class PortfolioProfile(models.Model):
     
     linkedin_url = fields.Char(string='LinkedIn URL')
     github_url = fields.Char(string='GitHub URL')
+    facebook_url = fields.Char(string='Facebook URL')
+    twitter_url = fields.Char(string='Twitter / X URL')
+    instagram_url = fields.Char(string='Instagram URL')
+    brand_name = fields.Char(string='Header Brand Name')
+    projects_done = fields.Char(string='Projects Done')
+    years_experience_display = fields.Char(string='Years of Experience Display')
+    worldwide_clients = fields.Char(string='Worldwide Clients')
+    portfolio_description = fields.Text(string='Portfolio Section Description')
+    blog_description = fields.Text(string='Blog Section Description')
+    map_latitude = fields.Char(string='Map Latitude', default='51.513569')
+    map_longitude = fields.Char(string='Map Longitude', default='-0.123443')
+    google_maps_api_key = fields.Char(string='Google Maps API Key')
+    footer_text = fields.Char(string='Footer Copyright Text')
     
     resume = fields.Binary(string='Resume')
     resume_name = fields.Char(string='Resume File Name')
@@ -33,6 +46,12 @@ class PortfolioProfile(models.Model):
     experience_ids = fields.One2many('portfolio.experience', 'profile_id', string='Experience')
     skill_ids = fields.One2many('portfolio.skill', 'profile_id', string='Skills')
     language_ids = fields.One2many('portfolio.language', 'profile_id', string='Languages')
+    service_ids = fields.One2many('portfolio.service', 'profile_id', string='Services')
+    client_logo_ids = fields.One2many('portfolio.client.logo', 'profile_id', string='Client Logos')
+    project_ids = fields.One2many('portfolio.project', 'profile_id', string='Projects')
+    award_ids = fields.One2many('portfolio.award', 'profile_id', string='Awards')
+    testimonial_ids = fields.One2many('portfolio.testimonial', 'profile_id', string='Testimonials')
+    blog_post_ids = fields.One2many('portfolio.blog.post', 'profile_id', string='Blog Posts')
 
     @api.depends('experience_ids.experience_duration', 'experience_ids.employment_type')
     def _compute_total_experience(self):
@@ -66,3 +85,65 @@ class PortfolioProfile(models.Model):
 
     def unlink(self):
         raise ValidationError("You cannot delete the Portfolio Profile.")
+
+    def _normalize_external_url(self, url):
+        """Ensure external social URLs include an HTTP(S) scheme."""
+        if not url:
+            return '#'
+        cleaned = url.strip()
+        if cleaned.startswith(('http://', 'https://', '/', '#')):
+            return cleaned
+        return f'https://{cleaned}'
+
+    def _get_experience_years_badge(self):
+        """Return compact experience counter string matching the Mone stat block."""
+        self.ensure_one()
+        if self.years_experience_display:
+            return self.years_experience_display
+        if self.experience_ids:
+            total_months = 0
+            for exp in self.experience_ids:
+                if exp.start_date and exp.employment_type != 'internship':
+                    end = exp.end_date or fields.Date.today()
+                    if end > exp.start_date:
+                        total_months += int((end - exp.start_date).days / 30.416)
+            years = total_months // 12
+            if years > 0:
+                return f'{years}+'
+            if total_months > 0:
+                return f'{total_months}m'
+        return '13+'
+
+    def _get_social_links(self):
+        """Return social circle links for the Connect section."""
+        self.ensure_one()
+        links = []
+        candidates = [
+            (self.facebook_url, 'bi bi-facebook', 'Facebook'),
+            (self.twitter_url, 'bi bi-twitter', 'Twitter'),
+            (self.instagram_url, 'bi bi-instagram', 'Instagram'),
+            (self.linkedin_url, 'bi bi-linkedin', 'LinkedIn'),
+            (self.github_url, 'bi bi-github', 'GitHub'),
+        ]
+        for url, icon_class, label in candidates:
+            if url:
+                links.append({
+                    'url': self._normalize_external_url(url),
+                    'icon_class': icon_class,
+                    'label': label,
+                    'external': True,
+                })
+        if self.resume:
+            links.append({
+                'url': f'/web/content/portfolio.profile/{self.id}/resume?download=true',
+                'icon_class': 'bi bi-download',
+                'label': 'Download Resume',
+                'external': True,
+            })
+        if not links:
+            links = [
+                {'url': '#mone-contact', 'icon_class': 'bi bi-facebook', 'label': 'Facebook', 'external': False},
+                {'url': '#mone-contact', 'icon_class': 'bi bi-twitter', 'label': 'Twitter', 'external': False},
+                {'url': '#mone-contact', 'icon_class': 'bi bi-instagram', 'label': 'Instagram', 'external': False},
+            ]
+        return links

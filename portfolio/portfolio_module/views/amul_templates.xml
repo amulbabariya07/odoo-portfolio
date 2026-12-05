@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Amul Babariya portfolio – new one-page design (GSAP).
+        Rendered on "/", "/my-modules" and "/my-modules/<slug>".
+        Everything dynamic comes from portfolio.profile and portfolio.module.
+    -->
+    <template id="amul_dial_section" name="Amul Portfolio – Before &amp; After Dial">
+<section class="dial d-dial" aria-label="Before and after: what each Odoo app changes for your business">
+ <div class="dz-stage">
+  <div class="dz-ring-w" aria-hidden="true">
+   <div class="dz-ring" id="dzRing"><div class="dz-track"/><button type="button" class="dz-ico" style="--a:0.000deg" data-i="0" tabindex="-1"><i class="oi ic-crm"/></button><button type="button" class="dz-ico" style="--a:22.500deg" data-i="1" tabindex="-1"><i class="oi ic-sales"/></button><button type="button" class="dz-ico" style="--a:45.000deg" data-i="2" tabindex="-1"><i class="oi ic-appointment"/></button><button type="button" class="dz-ico" style="--a:67.500deg" data-i="3" tabindex="-1"><i class="oi ic-subscription"/></button><button type="button" class="dz-ico" style="--a:90.000deg" data-i="4" tabindex="-1"><i class="oi ic-ecommerce"/></button><button type="button" class="dz-ico" style="--a:112.500deg" data-i="5" tabindex="-1"><i class="oi ic-pos"/></button><button type="button" class="dz-ico" style="--a:135.000deg" data-i="6" tabindex="-1"><i class="oi ic-restaurant"/></button><button type="button" class="dz-ico" style="--a:157.500deg" data-i="7" tabindex="-1"><i class="oi ic-purchase"/></button><button type="button" class="dz-ico" style="--a:180.000deg" data-i="8" tabindex="-1"><i class="oi ic-mrp"/></button><button type="button" class="dz-ico" style="--a:202.500deg" data-i="9" tabindex="-1"><i class="oi ic-accounting"/></button><button type="button" class="dz-ico" style="--a:225.000deg" data-i="10" tabindex="-1"><i class="oi ic-expenses"/></button><button type="button" class="dz-ico" style="--a:247.500deg" data-i="11" tabindex="-1"><i class="oi ic-payroll"/></button><button type="button" class="dz-ico" style="--a:270.000deg" data-i="12" tabindex="-1"><i class="oi ic-employees"/></button><button type="button" class="dz-ico" style="--a:292.500deg" data-i="13" tabindex="-1"><i class="oi ic-project"/></button><button type="button" class="dz-ico" style="--a:315.000deg" data-i="14" tabindex="-1"><i class="oi ic-documents"/></button><button type="button" class="dz-ico" style="--a:337.500deg" data-i="15" tabindex="-1"><i class="oi ic-ai"/></button></div>
+   <div class="dz-slot"/>
+  </div>
+  <div class="dz-right">
+   <div class="dz-head"><span class="eyebrow">Before &amp; after</span><h2 class="title">Turn the dial. <span class="grad">See what changes.</span></h2><p class="sub">Pick any Odoo app and see the before and after for a business like yours.</p></div>
+   <div class="dz-panel" id="dzPanel" aria-hidden="true">
+    <div class="dz-top"><span class="dz-num"><b id="dzI">01</b> / 16</span><span class="dz-name" id="dzName">CRM</span></div>
+    <div class="dz-before"><small>Before</small><p><span id="dzBefore"/><i class="strike"/></p></div>
+    <div class="dz-after"><small>After working with me</small><h3 id="dzAfter"/></div>
+    <ul class="dz-how" id="dzHow"/>
+    <div class="dz-hint"><span class="dz-mouse"/>Scroll to turn the dial, or click an icon</div>
+   </div>
+  </div>
+ </div>
+ <ol class="dz-list" id="dzList"><li class="dz-item" data-ic="crm"><div class="dz-it-top"><i class="oi ic-crm" aria-hidden="true"/><b>CRM</b></div><p class="dz-b"><small>Before</small><span>Leads scattered across WhatsApp, Excel and sticky notes.</span><i class="strike" aria-hidden="true"/></p><h3 class="dz-a"><small>After</small><span>Every lead in one pipeline, followed up on time.</span></h3><ul><li>A pipeline that matches how you actually sell</li><li>Automatic follow-up reminders</li><li>Lead reports your team can act on</li></ul></li><li class="dz-item" data-ic="sales"><div class="dz-it-top"><i class="oi ic-sales" aria-hidden="true"/><b>Sales</b></div><p class="dz-b"><small>Before</small><span>Quotes typed by hand and prices checked twice.</span><i class="strike" aria-hidden="true"/></p><h3 class="dz-a"><small>After</small><span>Professional quotes sent in minutes, priced right every time.</span></h3><ul><li>Ready-made quotation templates</li><li>Pricing rules and discount approvals</li><li>Quote to invoice in a few clicks</li></ul></li><li class="dz-item" data-ic="appointment"><div class="dz-it-top"><i class="oi ic-appointment" aria-hidden="true"/><b>Appointments</b></div><p class="dz-b"><small>Before</small><span>Endless calls and messages just to fix a meeting.</span><i class="strike" aria-hidden="true"/></p><h3 class="dz-a"><small>After</small><span>Customers pick a free slot themselves, 24/7.</span></h3><ul><li>Online booking pages</li><li>Staff calendars and availability</li><li>Email and SMS reminders</li></ul></li><li class="dz-item" data-ic="subscription"><div class="dz-it-top"><i class="oi ic-subscription" aria-hidden="true"/><b>Subscriptions</b></div><p class="dz-b"><small>Before</small><span>Renewals forgotten and invoices chased by hand.</span><i class="strike" aria-hidden="true"/></p><h3 class="dz-a"><small>After</small><span>Recurring revenue that renews and bills itself.</span></h3><ul><li>Plans, renewals and auto-invoicing</li><li>Upsell and churn tracking</li><li>Payment reminders that send themselves</li></ul></li><li class="dz-item" data-ic="ecommerce"><div class="dz-it-top"><i class="oi ic-ecommerce" aria-hidden="true"/><b>eCommerce</b></div><p class="dz-b"><small>Before</small><span>Online orders re-typed into your system one by one.</span><i class="strike" aria-hidden="true"/></p><h3 class="dz-a"><small>After</small><span>A store that sells while you sleep, synced with your stock.</span></h3><ul><li>5+ eCommerce websites delivered</li><li>Smooth product pages and checkout</li><li>Payments, delivery and stock connected</li></ul></li><li class="dz-item" data-ic="pos"><div class="dz-it-top"><i class="oi ic-pos" aria-hidden="true"/><b>Point of Sale</b></div><p class="dz-b"><small>Before</small><span>Long queues and a till that doesn’t talk to your stock.</span><i class="strike" aria-hidden="true"/></p><h3 class="dz-a"><small>After</small><span>Fast checkout, with every sale in stock and accounts instantly.</span></h3><ul><li>Custom POS screens built with OWL</li><li>Loyalty, discounts and receipts your way</li><li>Sales synced to stock and accounting</li></ul></li><li class="dz-item" data-ic="restaurant"><div class="dz-it-top"><i class="oi ic-restaurant" aria-hidden="true"/><b>Restaurant</b></div><p class="dz-b"><small>Before</small><span>Paper tickets, shouted orders and mixed-up tables.</span><i class="strike" aria-hidden="true"/></p><h3 class="dz-a"><small>After</small><span>Orders go from table to kitchen screen in one tap.</span></h3><ul><li>Floor plans and table orders</li><li>Orders sent straight to the kitchen</li><li>Split bills, tips and combo menus</li></ul></li><li class="dz-item" data-ic="purchase"><div class="dz-it-top"><i class="oi ic-purchase" aria-hidden="true"/><b>Purchase</b></div><p class="dz-b"><small>Before</small><span>Running out of stock, or sitting on far too much.</span><i class="strike" aria-hidden="true"/></p><h3 class="dz-a"><small>After</small><span>The right stock at the right price, reordered on time.</span></h3><ul><li>Vendor quotes compared side by side</li><li>Purchase approval rules</li><li>Automatic reordering</li></ul></li><li class="dz-item" data-ic="mrp"><div class="dz-it-top"><i class="oi ic-mrp" aria-hidden="true"/><b>Manufacturing</b></div><p class="dz-b"><small>Before</small><span>Production planned on a whiteboard and a hunch.</span><i class="strike" aria-hidden="true"/></p><h3 class="dz-a"><small>After</small><span>Clear work orders, real costs and on-time delivery.</span></h3><ul><li>Bills of materials and routings</li><li>Work orders for the shop floor</li><li>Real production cost tracking</li></ul></li><li class="dz-item" data-ic="accounting"><div class="dz-it-top"><i class="oi ic-accounting" aria-hidden="true"/><b>Accounting</b></div><p class="dz-b"><small>Before</small><span>Month-end spent hunting for numbers that don’t match.</span><i class="strike" aria-hidden="true"/></p><h3 class="dz-a"><small>After</small><span>Books that balance, with a trial balance you can trust.</span></h3><ul><li>Chart of accounts and taxes set up right</li><li>Trial balance, P&amp;L and custom reports</li><li>Simple bank reconciliation</li></ul></li><li class="dz-item" data-ic="expenses"><div class="dz-it-top"><i class="oi ic-expenses" aria-hidden="true"/><b>Expenses</b></div><p class="dz-b"><small>Before</small><span>Lost receipts and expense forms stuck in someone’s inbox.</span><i class="strike" aria-hidden="true"/></p><h3 class="dz-a"><small>After</small><span>Snap, submit, approve, reimbursed. No paper chase.</span></h3><ul><li>Receipts submitted from a phone</li><li>One-click manager approval</li><li>Reimbursements posted to accounting</li></ul></li><li class="dz-item" data-ic="payroll"><div class="dz-it-top"><i class="oi ic-payroll" aria-hidden="true"/><b>Payroll</b></div><p class="dz-b"><small>Before</small><span>Payslips rebuilt in spreadsheets every month.</span><i class="strike" aria-hidden="true"/></p><h3 class="dz-a"><small>After</small><span>Payroll calculated in batches and posted straight to accounts.</span></h3><ul><li>Salary structures and rules</li><li>Payslips generated in batches</li><li>Payroll entries in accounting automatically</li></ul></li><li class="dz-item" data-ic="employees"><div class="dz-it-top"><i class="oi ic-employees" aria-hidden="true"/><b>Employees</b></div><p class="dz-b"><small>Before</small><span>Staff details spread across files and folders.</span><i class="strike" aria-hidden="true"/></p><h3 class="dz-a"><small>After</small><span>Your whole team, records and time off in one place.</span></h3><ul><li>Employee records and contracts</li><li>Time off and attendance</li><li>Onboarding checklists</li></ul></li><li class="dz-item" data-ic="project"><div class="dz-it-top"><i class="oi ic-project" aria-hidden="true"/><b>Project</b></div><p class="dz-b"><small>Before</small><span>Deadlines lost in chats and nobody sure who does what.</span><i class="strike" aria-hidden="true"/></p><h3 class="dz-a"><small>After</small><span>Every task, owner and deadline visible in one view.</span></h3><ul><li>Kanban stages and templates</li><li>Timesheets and billing</li><li>Progress your customers can see</li></ul></li><li class="dz-item" data-ic="documents"><div class="dz-it-top"><i class="oi ic-documents" aria-hidden="true"/><b>Documents</b></div><p class="dz-b"><small>Before</small><span>Digging through email for that one signed PDF.</span><i class="strike" aria-hidden="true"/></p><h3 class="dz-a"><small>After</small><span>Every file organised and found in seconds.</span></h3><ul><li>Smart folders and tags</li><li>Approval and signing workflows</li><li>Files attached from emails automatically</li></ul></li><li class="dz-item" data-ic="ai"><div class="dz-it-top"><i class="oi ic-ai" aria-hidden="true"/><b>AI</b></div><p class="dz-b"><small>Before</small><span>Hours lost typing, summarising and copying data.</span><i class="strike" aria-hidden="true"/></p><h3 class="dz-a"><small>After</small><span>AI drafts, summarises and fills in data for your team.</span></h3><ul><li>AI help for drafting and summaries</li><li>Smarter data entry in your flows</li><li>Custom AI actions for your process</li></ul></li></ol>
+ <p class="trade wrap">Odoo, the Odoo app names and the Odoo app icons are trademarks of Odoo S.A. They are shown here only to name the Odoo apps I work with. This website is the personal portfolio of <t t-out="ab_name"/> and is not affiliated with, endorsed by or sponsored by Odoo S.A.</p>
+</section>
+    </template>
+
+    <template id="amul_module_cards" name="Amul Portfolio – Module Cards SSR">
+     <a t-foreach="ab_modules" t-as="m" class="m-card" t-att-href="m['url']" t-att-data-i="m_index" t-att-data-ver="m['ver']" t-att-data-apps="'|'.join(m['apps'])" t-att-data-q="('%s %s %s' % (m['name'], m['desc'], m['apps_str'])).lower()">
+      <div class="m-cardin">
+       <div class="mc-cover">
+        <div class="mc-art" t-attf-style="--a:#{m['color']}"><b class="mc-name" t-out="m['name']"/><span t-if="m['ver']" class="mc-ver">Version : <t t-out="m['ver']"/></span><div class="mc-ui" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/></div></div>
+       </div>
+       <div class="mc-body">
+        <b t-out="m['name']"/>
+        <p t-out="m['desc']"/>
+        <div class="mc-tags">
+         <span t-if="m['ver']">⑂ Odoo <t t-out="m['ver']"/></span>
+         <span t-foreach="m['app_pills']" t-as="ap"><i t-attf-style="background:#{ap['color']}"/><t t-out="ap['name']"/></span>
+        </div>
+       </div>
+      </div>
+     </a>
+    </template>
+
+    <template id="amul_page" name="Amul Portfolio – One page">
+&lt;!DOCTYPE html&gt;
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title t-out="ab_title"/>
+<meta name="description" t-att-content="ab_meta_desc"/>
+<meta name="keywords" t-att-content="ab_meta_keywords"/>
+<meta name="author" t-att-content="ab_name"/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta t-if="ab_gsc_meta" name="google-site-verification" t-att-content="ab_gsc_meta"/>
+<link rel="canonical" t-att-href="ab_canonical"/>
+<link rel="icon" t-attf-href="/web/image/website/#{ab_website_id}/favicon"/>
+<link t-if="ab_avatar" rel="apple-touch-icon" t-att-href="ab_avatar"/>
+<meta property="og:site_name" t-att-content="ab_name"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:type" t-att-content="ab_og_type"/>
+<meta property="og:title" t-att-content="ab_title"/>
+<meta property="og:description" t-att-content="ab_meta_desc"/>
+<meta property="og:url" t-att-content="ab_canonical"/>
+<meta t-if="ab_og_image" property="og:image" t-att-content="ab_og_image"/>
+<meta t-if="ab_og_image" property="og:image:alt" t-att-content="ab_og_image_alt"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" t-att-content="ab_title"/>
+<meta name="twitter:description" t-att-content="ab_meta_desc"/>
+<meta t-if="ab_og_image" name="twitter:image" t-att-content="ab_og_image"/>
+<meta t-if="ab_og_image" name="twitter:image:alt" t-att-content="ab_og_image_alt"/>
+<meta name="theme-color" content="#07060b"/>
+<link rel="preload" href="/portfolio_module/static/src/amul/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin=""/>
+<link rel="preload" href="/portfolio_module/static/src/amul/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin=""/>
+<link rel="stylesheet" t-attf-href="/portfolio_module/static/src/amul/amul.css?v=#{ab_asset_v}"/>
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.remove('js')},3000);})();</script>
+<script type="application/ld+json" t-out="ab_jsonld"/>
+<script type="application/json" id="abData" t-out="ab_json"/>
+<t t-if="ab_ga_key">
+<script t-attf-src="https://www.googletagmanager.com/gtag/js?id=#{ab_ga_key}" async="async"/>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','<t t-out="ab_ga_key"/>');</script>
+</t>
+</head>
+<body>
+<t t-if="ab_route == 'home'">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="top intro" id="nav" aria-label="Main">
+ <a class="logo" href="#top"><i/>Amul</a>
+ <div class="nav-r">
+  <button class="icon-btn" id="theme" aria-label="Toggle light / dark theme">
+   <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+  <a class="pill solid lets" href="#contact">Let’s talk</a>
+  <button class="pill" id="openMenu" aria-expanded="false" aria-controls="drawer"><span class="burger" aria-hidden="true"><b/><b/></span>Menu</button>
+ </div>
+</nav>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+ <div class="d-top"><span class="logo"><i/>Amul</span><button class="pill" id="closeMenu">Close ✕</button></div>
+ <ul>
+  <li><a href="#apps"><small>01</small>Odoo apps</a></li>
+  <li><a href="#works"><small>02</small>Work</a></li>
+  <li><a href="#work-with-me"><small>03</small>Pricing &amp; availability</a></li>
+  <li><a href="#process"><small>04</small>Process</a></li>
+  <li><a href="#stack"><small>05</small>Toolkit</a></li>
+  <li><a href="/my-modules" class="js-modules"><small>06</small>All modules</a></li>
+  <li><a href="#contact"><small>07</small>Contact</a></li>
+ </ul>
+ <div class="d-foot">Open to new Odoo projects · <a t-att-href="'mailto:%s' % ab_email" t-out="ab_email"/></div>
+</div>
+
+<header class="hero" id="top">
+ <div class="hero-bg" id="heroBg"/>
+ <div class="grid" id="heroGrid">
+  <div class="copy" id="heroCopy">
+   <h1 class="intro" aria-label="Odoo modules built around how your business runs.">
+    <span class="w"><span class="o">Odoo</span></span> <span class="w"><span>modules</span></span>
+    <span class="w"><span>built</span></span> <span class="w"><span>around</span></span>
+    <span class="w"><span class="g">how</span></span> <span class="w"><span class="g">your</span></span>
+    <span class="w"><span class="g">business</span></span> <span class="w"><span class="g">runs.</span></span>
+   </h1>
+   <p class="lead intro" id="lead">Hi, I’m <strong t-out="ab_first_name"/> 👋 a freelance <strong>Odoo developer</strong>. I help businesses make Odoo work <strong>exactly the way they do</strong>, so your team spends less time on manual work and more time on customers.</p>
+  </div>
+
+  <div class="side" id="heroSide">
+   <div class="glow" aria-hidden="true"/>
+   <div class="bento intro" id="bento">
+    <div class="tile me">
+     <div class="av"><img t-if="ab_avatar" t-att-src="ab_avatar" t-att-alt="'%s — Freelance Odoo Developer' % ab_name" width="64" height="64" loading="eager" fetchpriority="high" decoding="async"/><span t-else="" t-out="ab_initials"/></div>
+     <div class="me-txt"><b t-out="ab_name"/><span>Making Odoo fit you, not the other way round.</span></div>
+     <span class="hand" aria-hidden="true">👋</span>
+    </div>
+    <div class="tile exp">
+     <small>Experience</small>
+     <span class="big"><span t-att-data-count="ab_exp[0]" t-att-data-suffix="ab_exp[1]" t-out="ab_exp[0] + ab_exp[1]"/><sub>years</sub></span>
+     <p>of turning “Odoo can’t do that” into “done, and it works.”</p>
+     <div class="spark" aria-hidden="true"><i style="height:30%"/><i style="height:45%"/><i style="height:40%"/><i style="height:62%"/><i style="height:58%"/><i style="height:80%"/><i style="height:100%"/></div>
+    </div>
+    <div class="tile cli">
+     <small>Clients worldwide</small>
+     <span class="big" t-att-data-count="ab_clients[0]" t-att-data-suffix="ab_clients[1]" t-out="ab_clients[0] + ab_clients[1]"/>
+     <p>businesses across the globe using my work.</p>
+     <div class="faces" aria-hidden="true"><i/><i/><i/><i/><em>+</em></div>
+    </div>
+    <div class="tile mods">
+     <div class="mods-in">
+      <div><small>Modules shipped</small><span class="big" t-att-data-count="ab_mod_count" data-suffix="+" t-out="'%s+' % ab_mod_count"/></div>
+      <p class="slogan">Every module starts with a real problem someone was tired of. <b>I build the fix, so they never have to think about it again.</b></p>
+     </div>
+    </div>
+    <div class="tile actions">
+     <a class="btn p js-modules" href="/my-modules">See more work <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+     <a class="btn s" href="#contact">Let’s connect</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main id="main">
+<section class="statement" id="why" aria-label="Why custom Odoo">
+ <p class="st-text" id="stText">Your business isn’t generic. <span class="hl">Your Odoo shouldn’t be either.</span></p>
+ <p class="st-sub" id="stSub"><span class="sw">Standard</span> <span class="sw">Odoo</span> <span class="sw">is</span> <span class="sw">a</span> <span class="sw">great</span> <span class="sw">start.</span> <span class="sw">The</span> <span class="sw">last</span> <span class="sw"><span class="pct"><b id="pct">20</b>%</span></span> <span class="sw">that</span> <span class="sw">fits</span> <span class="sw"><em>your</em></span> <span class="sw">way</span> <span class="sw">of</span> <span class="sw">working</span> <span class="keyw"><span class="sw key">is</span> <span class="sw key">what</span> <span class="sw key">I</span> <span class="sw key">build.</span><i class="ul"/></span></p>
+</section>
+
+<section class="apps" id="apps" aria-label="Odoo apps I specialise in">
+ <div class="a-stage">
+  <div class="a-head"><div><span class="eyebrow">Odoo expertise</span><h2 class="title">Your whole business. <span class="grad">One Odoo.</span></h2></div><p class="sub" style="margin:0;max-width:44ch">Sales, stock, money, people. I know how these Odoo apps work together, so your business runs as one connected system instead of separate tools.</p></div>
+  <div class="a-body">
+   <div class="launcher" id="launcher">
+    <div class="l-bar"><i/><i/><i/><span>Your Odoo</span></div>
+    <div class="l-grid"><div class="l-app" data-g="1"><i class="oi ic-crm" aria-hidden="true"/><span>CRM</span></div><div class="l-app" data-g="1"><i class="oi ic-sales" aria-hidden="true"/><span>Sales</span></div><div class="l-app" data-g="1"><i class="oi ic-appointment" aria-hidden="true"/><span>Appointments</span></div><div class="l-app" data-g="1"><i class="oi ic-subscription" aria-hidden="true"/><span>Subscriptions</span></div><div class="l-app" data-g="2"><i class="oi ic-ecommerce" aria-hidden="true"/><span>eCommerce</span></div><div class="l-app" data-g="2"><i class="oi ic-pos" aria-hidden="true"/><span>Point of Sale</span></div><div class="l-app" data-g="2"><i class="oi ic-restaurant" aria-hidden="true"/><span>Restaurant</span></div><div class="l-app" data-g="3"><i class="oi ic-purchase" aria-hidden="true"/><span>Purchase</span></div><div class="l-app" data-g="3"><i class="oi ic-mrp" aria-hidden="true"/><span>Manufacturing</span></div><div class="l-app" data-g="4"><i class="oi ic-accounting" aria-hidden="true"/><span>Accounting</span></div><div class="l-app" data-g="4"><i class="oi ic-expenses" aria-hidden="true"/><span>Expenses</span></div><div class="l-app" data-g="4"><i class="oi ic-payroll" aria-hidden="true"/><span>Payroll</span></div><div class="l-app" data-g="5"><i class="oi ic-employees" aria-hidden="true"/><span>Employees</span></div><div class="l-app" data-g="5"><i class="oi ic-project" aria-hidden="true"/><span>Project</span></div><div class="l-app" data-g="5"><i class="oi ic-documents" aria-hidden="true"/><span>Documents</span></div><div class="l-app" data-g="6"><i class="oi ic-ai" aria-hidden="true"/><span>AI</span></div></div>
+   </div>
+   <div class="chapters" id="chapters">
+    <div class="a-prog" aria-hidden="true"><span class="on">01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><b><i/></b></div>
+    <div class="chap-stack"><article class="chap" data-g="1"><small>01 · Win customers</small><h3>From the first hello to the signed deal.</h3><p>Leads land in one tidy pipeline, quotes go out in minutes, customers book their own meetings and renewals bill themselves. Your team sells, Odoo handles the reminders.</p><div class="proof"><span>✓ Custom pipelines</span><span>✓ Quote templates</span><span>✓ Auto-renewals</span></div></article><article class="chap" data-g="2"><small>02 · Sell everywhere</small><h3>Online, in the shop or at the table.</h3><p>I’ve built 5+ eCommerce websites on Odoo and set up counters and restaurants where every order flows straight into stock and accounting. One product list, every channel.</p><div class="proof"><span>✓ 5+ eCommerce websites</span><span>✓ Custom POS screens</span><span>✓ Kitchen-ready restaurant flow</span></div></article><article class="chap" data-g="3"><small>03 · Buy &amp; make</small><h3>Buy smart. Build on time.</h3><p>Reorder before you run out, compare vendors in a click and plan production with real bills of materials, so the shop floor always knows what’s next.</p><div class="proof"><span>✓ Auto-reordering</span><span>✓ Bills of materials</span><span>✓ Work orders</span></div></article><article class="chap" data-g="4"><small>04 · Keep the money right</small><h3>Books that balance. Every month.</h3><p>From the chart of accounts to a trial balance that actually adds up, expenses approved from a phone and payslips made in batches. Your accountant will thank you.</p><div class="proof"><span>✓ Trial balance &amp; reports</span><span>✓ Expense approvals</span><span>✓ Batch payslips</span></div></article><article class="chap" data-g="5"><small>05 · Run your team</small><h3>Your people and projects, organised.</h3><p>Employee records, tasks, timesheets and every important file live in one place, with the right access for the right people.</p><div class="proof"><span>✓ Employee records</span><span>✓ Projects &amp; timesheets</span><span>✓ Smart document folders</span></div></article><article class="chap" data-g="6"><small>06 · Work smarter</small><h3>Let AI handle the boring bits.</h3><p>I bring Odoo’s AI into your daily flow, drafting, summarising and filling in data, so your team spends time on decisions, not data entry.</p><div class="proof"><span>✓ AI inside your workflows</span></div></article>
+     <article class="chap chap-final" data-g="0"><small>All together</small><h3>16 apps. <span class="grad">One developer</span> who knows them all.</h3><p>Every app you saw shares the same data, so a sale updates stock, stock updates accounting and accounting updates your reports, automatically.</p><a class="btn p js-modules" href="/my-modules">See my modules →</a></article>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+
+
+
+<section class="works" id="works" aria-label="Recent Odoo modules">
+ <div class="w-stage">
+  <div class="w-bgtext" aria-hidden="true"><span>Recent work ✦ Recent work ✦ Recent work ✦ Recent work ✦</span></div>
+  <div class="w-head"><div><span class="eyebrow">Selected work</span><h2 class="title">Recent Odoo modules</h2></div><div class="count"><span id="cur">01</span> / <t t-out="'%02d' % (len(ab_featured) + 1)"/></div></div>
+  <ol class="w-index" id="wIndex">
+   <li t-foreach="ab_featured" t-as="fm" t-att-class="'on' if fm_first else None"><span t-out="'%02d' % (fm_index + 1)"/><t t-out="fm['name']"/><i/></li>
+   <li t-att-class="'on' if not ab_featured else None"><span t-out="'%02d' % (len(ab_featured) + 1)"/>All my modules<i/></li>
+  </ol>
+  <div class="w-scene" id="wScene">
+   <t t-foreach="ab_featured" t-as="fm">
+   <article class="wcard" t-attf-style="--c1:#{fm['c1']};--c2:#{fm['c2']}">
+    <div><span class="num wa"><t t-out="'%02d' % (fm_index + 1)"/> — <t t-out="fm['app'].upper()"/></span><h3 class="wa" t-out="fm['name']"/>
+     <p class="wa" t-out="fm['desc']"/>
+     <div class="tags wa"><span t-if="fm['ver']">Odoo <t t-out="fm['ver']"/></span><span t-foreach="fm['tags']" t-as="tg" t-out="tg"/></div>
+     <a class="go wa js-detail" t-att-href="fm['url']">View module →</a></div>
+    <div class="mock wv" t-attf-style="--mk:#{fm['mk']}" aria-hidden="true">
+     <div class="mk-glow"/>
+     <div class="mk-win">
+      <div class="mk-bar"><i/><i/><i/><span t-out="fm['tech_name']"/></div>
+      <div class="mk-body">
+       <div class="mk-side"><b/><b/><b/><b/><b/></div>
+       <div class="mk-main">
+        <div class="mk-top"><span/><em/></div>
+        <div class="mk-grid"><b/><b/><b/><b/><b class="hit"><svg class="mk-cursor" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z" fill="#1d1230" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></b><b/></div>
+       </div>
+      </div>
+     </div>
+     <div class="mk-pop"><small><i>✦</i>Module active</small><span/><span/><div class="mk-prog"><i/></div></div>
+     <div class="mk-chip c1"><b>✓</b><t t-out="fm['ready_label']"/></div>
+     <div class="mk-chip c2"><i/><t t-out="fm['app']"/></div>
+    </div>
+   </article>
+   </t>
+   <article class="wcard final">
+    <span class="num wa"><t t-out="ab_mod_count"/>+ MODULES AND COUNTING</span>
+    <h3 class="wa">Want to see everything I’ve built?</h3>
+    <p class="wa">Browse all my published modules, or tell me what your team needs and your module could be the next one here.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center" class="wa"><a class="go js-modules" href="/my-modules">See all my modules →</a><a class="go" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)" href="#contact">Start my project</a></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="block ww" id="work-with-me" aria-label="Pricing, availability and Odoo versions">
+ <div class="wrap">
+  <div class="head ww-head"><div><span class="eyebrow">Working with me</span><h2 class="title">Simple, clear <span class="grad">and flexible.</span></h2></div><p class="sub">Everything you need to know before we start, in one place.</p></div>
+  <div class="bn">
+
+   <article class="bc bc-rate">
+    <span class="bc-k">Standard rate</span>
+    <div class="bc-price"><sup>$</sup><b id="bnRate">10</b><span>/hour<br/><em>USD</em></span></div>
+    <p>Honest, affordable rates for quality Odoo work.</p>
+    <ul class="bc-list"><li><i><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></i>Clear estimate before work starts</li><li><i><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></i>Pay only for work that’s done</li><li><i><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></i>No hidden costs, no lock-in</li></ul>
+    <div class="bc-orb" aria-hidden="true"/>
+   </article>
+
+   <article class="bc bc-call">
+    <div class="bc-ic ring" aria-hidden="true">📞</div>
+    <span class="bc-k">First call</span>
+    <h3>Free</h3>
+    <p>Tell me what you need. The first discussion call costs nothing, with no commitment.</p>
+    <a class="bc-link js-scroll" href="#contact">Book your free call <span>→</span></a>
+   </article>
+
+   <article class="bc bc-tz">
+    <div class="bc-globe" aria-hidden="true"><span class="g-orbit"><i/></span><span class="g-core">🌍</span></div>
+    <span class="bc-k">Timezone</span>
+    <h3>Yours</h3>
+    <p>Based in India (IST). I match my hours to your working day.</p>
+   </article>
+
+   <article class="bc bc-ver">
+    <span class="bc-k">Odoo versions</span>
+    <h3>13 <span class="bc-arrow">→</span> 19</h3>
+    <div class="bc-vers" aria-hidden="true"><i style="--d:0.00s">13</i><i style="--d:0.35s">14</i><i style="--d:0.70s">15</i><i style="--d:1.05s">16</i><i style="--d:1.40s">17</i><i style="--d:1.75s">18</i><i style="--d:2.10s">19</i></div>
+    <p>Community &amp; Enterprise. New builds, custom modules, upgrades and migrations.</p>
+   </article>
+
+   <article class="bc bc-host">
+    <div class="bc-rack" aria-hidden="true"><div><i/><i/><b/></div><div><i/><i/><b/></div></div>
+    <span class="bc-k">Hosting &amp; deployment</span>
+    <h3>Live, fast &amp; stable</h3>
+    <div class="bc-chips"><span>Odoo.sh</span><span>AWS</span><span>Contabo</span><span>Linux</span></div>
+   </article>
+
+   <article class="bc bc-ways">
+    <span class="bc-k">Ways to work</span>
+    <h3>Pick what suits your project</h3>
+    <div class="bc-ways-g">
+     <div><i>⏱️</i><b>Hourly</b><p>Pay for hours worked</p></div>
+     <div><i>📌</i><b>Fixed price</b><p>One price, agreed up front</p></div>
+     <div><i>🚀</i><b>Project</b><p>End-to-end with milestones</p></div>
+     <div><i>✅</i><b>Task</b><p>Small fixes, priced per task</p></div>
+    </div>
+   </article>
+
+   <article class="bc bc-reg">
+    <span class="bc-k">Clients worldwide</span>
+    <h3>Wherever you are</h3>
+    <div class="bc-chips"><span>USA</span><span>UK</span><span>Europe</span><span>Middle East</span><span>Australia</span><span>India</span></div>
+    <p class="bc-small">Odoo Online doesn’t allow custom code modules. For custom features, I’ll help you move to Odoo.sh or your own server.</p>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+
+
+
+
+<section class="process" id="process" aria-label="How we will work together">
+ <div class="p-stage">
+  <div class="p-top">
+   <div><span class="eyebrow">How we’ll work</span><h2 class="title">No jargon. No surprises.</h2></div>
+   <p class="sub" style="margin:0;max-width:40ch">You always know what’s happening, what’s next and when it’ll be ready. Here’s the whole journey, step by step.</p>
+  </div>
+  <div class="p-nav" id="pNav"><i class="p-line"/><span class="on"><b>01</b>Let’s talk</span><span><b>02</b>Clear plan</span><span><b>03</b>Build &amp; test</span><span><b>04</b>Launch &amp; support</span></div>
+  <div class="p-steps">
+   <div class="pstep s1">
+    <div class="p-copy"><span class="p-num">01</span><h3>Let’s talk</h3><p>You tell me how your team works and what keeps slowing it down. I listen, ask the right questions and tell you honestly what’s worth building and what isn’t.</p><span class="p-pill">💬 A friendly chat, not a sales pitch</span></div>
+    <div class="p-vis chat">
+     <div class="vh"><span class="av-s">AB</span>Amul Babariya<small>online</small></div>
+     <div class="bub them">Hi Amul! Our team copies online orders into Odoo by hand every single day 😩</div>
+     <div class="bub me">Ah, that’s very fixable. Which Odoo version are you on, and where do the orders come from?</div>
+     <div class="bub them">Odoo 19, orders come from our web store.</div>
+     <div class="bub me">Perfect. Let me put together a clear plan for you 👍</div>
+     <div class="dots"><i/><i/><i/></div>
+    </div>
+   </div>
+   <div class="pstep s2">
+    <div class="p-copy"><span class="p-num">02</span><h3>Clear plan</h3><p>Before a single line of code, you get the scope, timeline and price in writing. You know exactly what you’re getting and when, with no surprises later.</p><span class="p-pill">📝 Everything agreed up front</span></div>
+    <div class="p-vis plan">
+     <div class="vh">📄 Project plan<small>Web store → Odoo sync</small></div>
+     <div class="row"><span class="tk"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Scope</b><span>Orders, customers and stock sync into Odoo automatically</span></div></div>
+     <div class="row"><span class="tk"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Timeline</b><span>Clear milestones you can track every week</span></div></div>
+     <div class="row"><span class="tk"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Price</b><span>A fixed quote, with no hidden extras</span></div></div>
+     <div class="stamp">APPROVED</div>
+    </div>
+   </div>
+   <div class="pstep s3">
+    <div class="p-copy"><span class="p-num">03</span><h3>Build &amp; test</h3><p>I write clean, upgrade-safe code that follows Odoo guidelines, then test it on a staging copy with your real scenarios before anything touches your live system.</p><span class="p-pill">🧪 Tested before you ever see a bug</span></div>
+    <div class="p-vis build">
+     <div class="vh"><i/>web_store_sync / models.py</div>
+     <div class="cl" style="width:62%;background:#8b3dff"/>
+     <div class="cl" style="width:44%;background:#c08bff;margin-left:6%"/>
+     <div class="cl" style="width:72%;background:#5b8cff;margin-left:6%"/>
+     <div class="cl" style="width:38%;background:#ff7ad9;margin-left:12%"/>
+     <div class="cl" style="width:55%;background:#3ddc97;margin-left:6%"/>
+     <div class="prog">Running tests… <b id="pPct">100</b>%<div class="pb"><i/></div></div>
+     <div class="test">✓ <span>Orders import correctly</span></div>
+     <div class="test">✓ <span>Stock stays in sync</span></div>
+     <div class="test">✓ <span>Works with your real data</span></div>
+    </div>
+   </div>
+   <div class="pstep s4">
+    <div class="p-copy"><span class="p-num">04</span><h3>Launch &amp; support</h3><p>We go live smoothly, I walk your team through everything, and I stay just a message away whenever you need a tweak or a helping hand.</p><span class="p-pill">🤝 You’re never left on your own</span></div>
+    <div class="p-vis launch">
+     <div class="stars" aria-hidden="true"><i style="left:43%;top:22%;animation-delay:-0.95s"/><i style="left:8%;top:12%;animation-delay:-1.97s"/><i style="left:14%;top:49%;animation-delay:-1.40s"/><i style="left:66%;top:30%;animation-delay:-0.09s"/><i style="left:57%;top:56%;animation-delay:-0.17s"/><i style="left:13%;top:73%;animation-delay:-1.02s"/><i style="left:74%;top:18%;animation-delay:-2.27s"/><i style="left:82%;top:77%;animation-delay:-2.27s"/><i style="left:75%;top:77%;animation-delay:-0.95s"/><i style="left:30%;top:8%;animation-delay:-1.34s"/><i style="left:19%;top:40%;animation-delay:-1.01s"/><i style="left:71%;top:18%;animation-delay:-1.37s"/><i style="left:73%;top:26%;animation-delay:-0.25s"/><i style="left:75%;top:27%;animation-delay:-0.89s"/><i style="left:72%;top:11%;animation-delay:-1.35s"/><i style="left:81%;top:29%;animation-delay:-1.19s"/><i style="left:70%;top:57%;animation-delay:-1.87s"/><i style="left:61%;top:77%;animation-delay:-2.22s"/><i style="left:48%;top:41%;animation-delay:-0.60s"/><i style="left:25%;top:34%;animation-delay:-0.20s"/><i style="left:40%;top:70%;animation-delay:-1.19s"/><i style="left:45%;top:60%;animation-delay:-0.69s"/><i style="left:11%;top:18%;animation-delay:-1.23s"/><i style="left:23%;top:46%;animation-delay:-0.36s"/><i style="left:64%;top:56%;animation-delay:-0.09s"/><i style="left:87%;top:12%;animation-delay:-1.83s"/><i style="left:75%;top:43%;animation-delay:-0.82s"/><i style="left:46%;top:79%;animation-delay:-1.19s"/></div>
+     <div class="cd" id="cd">LIVE</div>
+     <div class="pad" aria-hidden="true"/>
+     <div class="rk-w" aria-hidden="true">
+      <svg class="rk" viewbox="0 0 64 128"><defs><lineargradient id="rkb" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9b8f5"/></lineargradient></defs><path d="M32 4C20 20 16 40 16 64v28h32V64c0-24-4-44-16-60z" fill="url(#rkb)"/><path d="M32 4C26 12 22 20 20 28h24C42 20 38 12 32 4z" fill="#8b3dff"/><circle cx="32" cy="54" r="8" fill="#5b8cff" stroke="#fff" stroke-width="3"/><path d="M16 70 4 92v14l12-7z" fill="#8b3dff"/><path d="M48 70l12 22v14l-12-7z" fill="#8b3dff"/><path d="M24 92h16v7H24z" fill="#6a1fd6"/></svg>
+      <div class="flame-w"><div class="flame"/></div>
+     </div>
+     <div class="puffs" aria-hidden="true"><i style="left:calc(32% - 23px + -48px)"/><i style="left:calc(32% - 23px + -26px)"/><i style="left:calc(32% - 23px + -8px)"/><i style="left:calc(32% - 23px + 8px)"/><i style="left:calc(32% - 23px + 26px)"/><i style="left:calc(32% - 23px + 48px)"/></div>
+     <div class="toasts">
+      <div class="toast"><span class="ti ok">✓</span><div><b>Deployed to your Odoo</b><em>Live in production</em></div></div>
+      <div class="toast"><span class="ti">🎓</span><div><b>Team walkthrough done</b><em>Everyone knows the new flow</em></div></div>
+      <div class="toast"><span class="av-s">AB</span><div><b>Need a small tweak?</b><em>I’m one message away 💬</em></div></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="tech" id="stack" aria-label="Tech stack">
+ <div class="t-stage">
+  <div class="t-head"><div><span class="eyebrow">Toolkit</span><h2 class="title">Tech I work with</h2></div><p class="sub" style="margin:0;max-width:40ch">The everyday tools I use to build software that’s fast, reliable and easy for your team to use.</p></div>
+  <div class="t-body">
+   <div class="tower-w" aria-hidden="true"><div class="t-halo"/><div class="tower" id="tower"/><div class="t-floor"/></div>
+   <!-- To add a new tech later, just copy one <li> below. The tower and the list adjust on their own. -->
+   <ul class="layers" id="layers">
+    <li data-c="#336791"><span class="ln">PG</span><div><b>PostgreSQL</b><p>Keeps your business data safe and quick to find.</p></div></li>
+    <li data-c="#3776ab"><span class="ln">Py</span><div><b>Python</b><p>Powers the smart logic behind every feature.</p></div></li>
+    <li data-c="#c9a800"><span class="ln">JS</span><div><b>JavaScript &amp; OWL</b><p>Smooth, fast screens that are easy to use.</p></div></li>
+    <li data-c="#d94fa8"><span class="ln">XML</span><div><b>XML &amp; QWeb</b><p>Clean views and good-looking printable reports.</p></div></li>
+    <li data-c="#5b8cff"><span class="ln">API</span><div><b>REST APIs</b><p>Connects your software to the other tools you use.</p></div></li>
+    <li data-c="#f05032"><span class="ln">Git</span><div><b>Git</b><p>Every change saved and tracked, nothing gets lost.</p></div></li>
+   </ul>
+  </div>
+  <div class="t-cap" id="tCap">
+   <span class="cap-s">Every piece fits together into</span>
+   <span class="cap-b"><span class="cw"><span>software</span></span> <span class="cw"><span>that</span></span> <span class="cw"><span>just</span></span> <span class="cw"><span>works.</span></span><svg class="cap-ul" viewbox="0 0 300 20" preserveaspectratio="none"><path d="M3 14 Q 150 0 297 12" pathlength="1"/></svg></span>
+  </div>
+ </div>
+</section>
+
+
+<section class="contact" id="contact">
+ <div class="wrap c-grid">
+  <div class="c-info">
+   <span class="eyebrow">Contact</span>
+   <h2 class="title">Got an Odoo idea? <span class="grad">Let’s build it.</span></h2>
+   <p class="sub">Tell me what’s slowing your team down. I’ll reply within 24 hours, in your timezone, with honest next steps. The first discussion call is free.</p>
+   <div class="c-cards">
+    <a class="c-card" t-att-href="'mailto:%s' % ab_email"><span class="c-ic">✉️</span><div><small>Email</small><b t-out="ab_email"/></div><i>↗</i></a>
+    <a t-if="ab_linkedin" class="c-card" t-att-href="ab_linkedin" target="_blank" rel="noopener noreferrer"><span class="c-ic">in</span><div><small>LinkedIn</small><b>Let’s connect</b></div><i>↗</i></a>
+    <a t-if="ab_github" class="c-card" t-att-href="ab_github" target="_blank" rel="noopener noreferrer"><span class="c-ic">⌘</span><div><small>GitHub</small><b>See my code</b></div><i>↗</i></a>
+    <a class="c-card js-modules" href="/my-modules"><span class="c-ic">🧩</span><div><small>Modules</small><b>Browse my modules</b></div><i>↗</i></a>
+   </div>
+  </div>
+  <form class="c-form" id="form" action="/contact/submit/ajax" method="post" t-att-data-recaptcha="ab_recaptcha_key or None">
+   <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+   <input type="hidden" name="contact_guard" t-att-value="ab_contact_guard"/>
+   <input type="text" name="company_website" class="hp" tabindex="-1" autocomplete="new-password" aria-hidden="true"/>
+   <input type="text" name="fax_number" class="hp" tabindex="-1" autocomplete="new-password" aria-hidden="true"/>
+   <div class="f-head"><b>Send me a message</b><span>Takes less than a minute</span></div>
+   <div class="f-2">
+    <label>Your name<input name="name" required="" minlength="2" maxlength="120" autocomplete="name" placeholder="Jane Smith"/></label>
+    <label>Email<input name="email" type="email" required="" maxlength="160" autocomplete="email" placeholder="jane@company.com"/></label>
+   </div>
+   <fieldset class="pills"><legend>What do you need?</legend>
+    <label><input type="radio" name="type" value="Custom Odoo module" checked="checked"/><span>Custom module</span></label>
+    <label><input type="radio" name="type" value="Odoo customization"/><span>Customization</span></label>
+    <label><input type="radio" name="type" value="API integration"/><span>Integration</span></label>
+    <label><input type="radio" name="type" value="POS / automation"/><span>POS &amp; automation</span></label>
+    <label><input type="radio" name="type" value="Not sure yet"/><span>Not sure yet</span></label>
+   </fieldset>
+   <label>Project details<textarea name="description" rows="4" required="" minlength="10" maxlength="5000" placeholder="A few lines about what you need…"/></label>
+   <div t-if="ab_turnstile_key" class="cf-turnstile" t-att-data-sitekey="ab_turnstile_key" data-action="portfolio_contact" data-response-field-name="turnstile_captcha"/>
+   <p class="f-note" id="fNote" role="status" aria-live="polite" hidden=""/>
+   <button class="btn p" type="submit">Send message <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   <div class="snd" id="snd" hidden="" aria-hidden="true">
+    <svg class="snd-trail" id="sndTrail"><path d=""/></svg>
+    <div class="snd-lines"><i/><i/><i/><i/></div>
+    <div class="env" id="env"><div class="env-back"/><div class="env-flap"/><div class="env-paper"><span id="envHi">Hi <t t-out="ab_first_name"/>,</span><i/><i/><i/><em id="envFrom">— you</em></div><div class="env-front"/><div class="env-ink"/><div class="env-seal"><t t-out="ab_initials"/></div></div>
+   </div>
+   <div class="snd-ok" id="sndOk" hidden="" role="status" aria-live="polite">
+    <svg class="snd-check" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><circle class="ring" cx="42" cy="42" r="38" pathLength="1"/><path d="M26 43l11 11 21-23" pathLength="1"/></svg>
+    <h3 id="sndTitle">Sent!</h3>
+    <p id="sndText">Your message is sealed and on its way.</p>
+    <div class="snd-eta"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18" pathLength="1"/></svg><div><small>Expect my reply by</small><b id="sndEta">tomorrow</b></div></div>
+    <button type="button" class="snd-again" id="sndAgain">Send another message ↺</button>
+   </div>
+  </form>
+ </div>
+ <footer class="c-foot"><span>© <span id="yr">2026</span> <t t-out="ab_name"/> · Freelance Odoo Developer</span><a href="#top">Back to top ↑</a><p class="c-legal">Odoo and the Odoo app icons are trademarks of Odoo S.A. This site is an independent personal portfolio and is not affiliated with, endorsed by or sponsored by Odoo S.A.</p></footer>
+</section>
+</main>
+</t>
+
+<t t-if="ab_route in ('home', 'modules')">
+ <div class="mpage" id="mods" t-att-role="'main' if ab_route == 'modules' else 'dialog'" t-att-aria-modal="None if ab_route == 'modules' else 'true'" aria-labelledby="modsTitle" t-att-hidden="None if ab_route == 'modules' else ''">
+  <div class="m-in">
+   <header class="m-top">
+    <div class="m-actions"><a class="pill" id="modsBack" href="/">← Back</a><a class="pill solid" id="modsTalk" href="/#contact">✉ Get in touch</a></div>
+    <div>
+     <h1 t-if="ab_route == 'modules'" class="m-title" id="modsTitle">My Latest Modules</h1>
+     <h2 t-else="" class="m-title" id="modsTitle">My Latest Modules</h2>
+     <p class="m-sub">Every module here started as a real problem a business was tired of. <span class="m-count"><b id="mCount" t-out="ab_mod_count"/> modules</span></p>
+    </div>
+    <label class="m-search"><span class="sr">Search modules</span><input id="mSearch" type="search" placeholder="Search modules…" autocomplete="off"/><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></label>
+   </header>
+   <div class="m-body">
+    <aside class="m-filters" aria-label="Filters">
+     <b>Filters</b>
+     <div class="fg"><small>Odoo version</small><div class="fg-scroll"><button type="button" class="fg-nav prev" aria-label="Scroll versions left" hidden=""><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><div class="fg-track" id="fVer"/><button type="button" class="fg-nav next" aria-label="Scroll versions right" hidden=""><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+     <div class="fg"><small>App</small><div class="fg-scroll"><button type="button" class="fg-nav prev" aria-label="Scroll apps left" hidden=""><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><div class="fg-track" id="fApp"/><button type="button" class="fg-nav next" aria-label="Scroll apps right" hidden=""><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+     <button type="button" class="m-clear" id="mClear" hidden="">Clear all filters ✕</button>
+    </aside>
+    <div class="m-grid" id="mGrid"><t t-call="portfolio_module.amul_module_cards"/></div>
+    <div class="m-empty" id="mEmpty" hidden=""><span>🔍</span><b>No modules match that yet</b><p>Try another filter, or <a href="/#contact" id="mEmptyTalk">tell me what you need</a> and it could be the next one.</p></div>
+   </div>
+  </div>
+ </div>
+</t>
+
+<script type="text/template" id="dialTpl"><t t-call="portfolio_module.amul_dial_section"/></script>
+
+<div class="dpage" id="detail" t-att-role="'main' if ab_route == 'detail' else 'dialog'" t-att-aria-modal="None if ab_route == 'detail' else 'true'" aria-labelledby="dTitle" t-att-hidden="None if (ab_route == 'detail' and ab_detail) else ''">
+ <div class="d-in" id="dIn">
+  <t t-if="ab_route == 'detail' and ab_detail">
+   <div class="d-glow" t-attf-style="--a:#{ab_detail['color']}"/>
+   <header class="d-hero">
+    <div class="d-bgword" aria-hidden="true" t-out="ab_detail['primary_app']"/>
+    <div class="d-actions"><a class="pill" href="/my-modules" data-d="back">← Back</a><a class="pill solid" href="/#contact" data-d="talk">✉ Get in touch</a></div>
+    <nav class="d-crumb" aria-label="Breadcrumb"><a href="/my-modules" data-d="back">All modules</a><span>/</span><span t-out="ab_detail['apps_str']"/><span>/</span><b aria-current="page" t-out="ab_detail['name']"/></nav>
+    <h1 class="d-title" id="dTitle" t-out="ab_detail['name']"/>
+    <p class="d-tagline" t-out="ab_detail['tagline']"/>
+    <div class="d-tags">
+     <span>⑂ <t t-out="ab_detail['ver_label']"/></span>
+     <span t-foreach="ab_detail['app_pills']" t-as="ap"><i t-attf-style="background:#{ap['color']}"/><t t-out="ap['name']"/></span>
+     <span t-foreach="ab_detail['tech']" t-as="t" class="t" t-out="t"/>
+    </div>
+   </header>
+   <div class="d-cover">
+    <div class="d-cover-box">
+     <div class="d-cover-in">
+      <div class="dv" t-attf-style="--a:#{ab_detail['color']}">
+       <div class="dv-copy"><span class="dv-k"><i/><t t-out="ab_detail['c_meta']"/></span><b class="dv-name" t-out="ab_detail['name']"/><p class="dv-tag" t-out="ab_detail['desc']"/></div>
+       <div class="dv-stage" aria-hidden="true">
+        <div class="dv-shadow"/>
+        <div t-attf-class="dv-dev #{ab_detail['is_pos'] and 'dv-pos' or 'dv-lap'}">
+         <div class="dv-scr">
+          <div class="dv-ui">
+           <div class="dv-nav"><b/><span/><span/><em/></div>
+           <div t-if="ab_detail['is_grid']" class="dv-body"><b/><b/><b/><b/><b/><b/><b/><b/></div>
+           <div t-else="" class="dv-list"><div><i/><span/><u/></div><div><i/><span/><u/></div><div><i/><span/><u/></div><div><i/><span/><u/></div><div><i/><span/><u/></div><div><i/><span/><u/></div></div>
+           <div class="dv-pop"><b/><div><i/><i/><i/></div></div>
+          </div>
+         </div>
+         <t t-if="ab_detail['is_pos']"><div class="dv-neck"/><div class="dv-base"/></t>
+         <div t-else="" class="dv-deck"/>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="d-facts">
+     <div><small>Version</small><b t-out="ab_detail['ver_label']"/></div>
+     <div><small>Works with</small><b t-out="ab_detail['apps_str']"/></div>
+     <div><small>Built with</small><b t-out="ab_detail['tech_str']"/></div>
+     <a t-if="ab_detail['appsUrl']" class="btn p" t-att-href="ab_detail['appsUrl']" target="_blank" rel="noopener noreferrer">View on Odoo Apps ↗</a>
+     <a t-else="" class="btn p" href="/#contact" data-d="talk">Get this module ✉</a>
+    </div>
+   </div>
+   <section class="d-sec">
+    <h2 class="eyebrow">Overview</h2>
+    <div t-if="ab_detail['html']" class="d-intro d-rich" t-out="ab_detail['html']"/>
+    <div t-else="" class="d-intro"><p t-out="ab_detail['desc']"/></div>
+   </section>
+   <t t-call="portfolio_module.amul_dial_section"/>
+   <section class="d-sec">
+    <h2 class="eyebrow">Next module</h2>
+    <a class="d-next" t-att-href="ab_detail['next']['url']" data-d="next">
+     <div class="d-next-cover">
+      <div class="mc-art" t-attf-style="--a:#{ab_detail['next']['color']}"><b class="mc-name" t-out="ab_detail['next']['name']"/><span t-if="ab_detail['next']['ver']" class="mc-ver">Version : <t t-out="ab_detail['next']['ver']"/></span><div class="mc-ui" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/></div></div>
+     </div>
+     <div><small>Up next</small><b t-out="ab_detail['next']['name']"/><p t-out="ab_detail['next']['desc']"/></div>
+     <span class="d-next-arrow">→</span>
+    </a>
+   </section>
+   <div class="d-bottom"><a class="pill" href="/my-modules" data-d="back">← All modules</a><a class="pill solid" href="/#contact" data-d="talk">✉ Get in touch</a><button type="button" class="icon-btn" data-d="top" aria-label="Back to top">↑</button></div>
+  </t>
+ </div>
+</div>
+<div class="lb" id="lb" hidden=""><button class="lb-x" id="lbX" type="button" aria-label="Close">✕</button><img id="lbImg" alt=""/></div>
+<script defer="defer" src="/portfolio_module/static/src/amul/lib/gsap.min.js"/>
+<script defer="defer" src="/portfolio_module/static/src/amul/lib/ScrollTrigger.min.js"/>
+<script t-if="ab_route in ('home', 'modules')" defer="defer" src="/portfolio_module/static/src/amul/lib/Flip.min.js"/>
+<script t-if="ab_route == 'home'" defer="defer" t-attf-src="/portfolio_base/static/src/js/contact_guard.js?v=#{ab_asset_v}"/>
+<script defer="defer" t-attf-src="/portfolio_module/static/src/amul/amul.js?v=#{ab_asset_v}"/>
+<script t-if="ab_route == 'home' and ab_turnstile_key" src="https://challenges.cloudflare.com/turnstile/v0/api.js" async="async" defer="defer"/>
+<script t-if="ab_route == 'home' and ab_recaptcha_key" t-attf-src="https://www.google.com/recaptcha/api.js?render=#{ab_recaptcha_key}" async="async" defer="defer"/>
+</body>
+</html>
+    </template>
+</odoo>

@@ -1,442 +1,766 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="portfolio_home_page" name="Portfolio Home Page">
+    <!-- Shared Mone Layout Shell -->
+    <template id="mone_layout_shell" name="Mone Portfolio Layout Shell">
         <t t-call="website.layout">
             <t t-set="no_header" t-value="True"/>
             <t t-set="no_footer" t-value="True"/>
+            <t t-set="body_classname" t-value="'mone-portfolio-body'"/>
             <t t-set="head">
-                <link rel="preconnect" href="https://fonts.googleapis.com"/>
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
-                <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet"/>
-                <!-- Three.js Library -->
-                <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-                <!-- GSAP & ScrollTrigger -->
-                <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-                <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-                <link rel="icon" type="image/png" href="/portfolio_base/static/src/img/amul-babariya-favicon.png"/>
+                <link rel="shortcut icon" href="/portfolio_base/static/src/img/mone/favicon.png"/>
+                <meta t-if="page_noindex" name="robots" content="noindex, nofollow"/>
+                <meta t-else="" name="robots" content="index, follow, max-image-preview:large"/>
+                <meta t-if="page_description" name="description" t-att-content="page_description"/>
+                <link t-if="page_canonical" rel="canonical" t-att-href="page_canonical"/>
+                <meta t-if="page_title" property="og:title" t-att-content="page_title"/>
+                <meta t-if="page_description" property="og:description" t-att-content="page_description"/>
+                <meta t-if="page_canonical" property="og:url" t-att-href="page_canonical"/>
+                <meta property="og:type" content="website"/>
             </t>
-            <div id="portfolio-wrap" class="portfolio-container" t-if="profile">
-                <!-- Scroll Progress Bar -->
-                <div class="scroll-progress-container">
-                    <div class="scroll-progress-bar" id="scrollBar"></div>
+            <t t-if="page_title" t-set="title" t-value="page_title"/>
+
+            <!-- Preloader -->
+            <div id="mone-preloader" class="mone-preloader">
+                <div class="mone-preloader-inner">
+                    <span class="mone-preloader-letter">L</span>
+                    <span class="mone-preloader-letter">O</span>
+                    <span class="mone-preloader-letter">A</span>
+                    <span class="mone-preloader-letter">D</span>
+                    <span class="mone-preloader-letter">I</span>
+                    <span class="mone-preloader-letter">N</span>
+                    <span class="mone-preloader-letter">G</span>
+                </div>
+            </div>
+
+            <div id="mone-portfolio-root" class="mone-portfolio-root">
+                <!-- Custom Magnetic Cursor -->
+                <div id="mone-cursor" class="mone-cursor"/>
+
+                <!-- Header -->
+                <header id="mone-header" class="mone-header">
+                    <div class="container-fluid mone-header-container">
+                        <div class="mone-header-wrapper">
+                            <div class="mone-header-logo">
+                                <h2 class="mone-heading mone-h2 mone-header-logo-heading">
+                                    <a class="mone-header-logo-link" href="/" t-esc="brand_name or 'Mone'"/>
+                                </h2>
+                            </div>
+                            <div class="mone-header-nav">
+                                <a class="mone-btn mone-btn-sm mone-btn-dot me-2 me-lg-3"
+                                   t-att-href="'#mone-contact' if is_home_page else '/#mone-contact'">
+                                    <span class="mone-btn-text" data-text="Let's Talk">Let's Talk</span>
+                                </a>
+                                <button type="button" id="mone-nav-toggle" class="mone-btn mone-btn-sm mone-btn-dot mone-btn-white">
+                                    <span class="mone-btn-text" data-text="Menu">Menu</span>
+                                </button>
+                                <div id="mone-nav-box" class="mone-nav-box">
+                                    <ul class="mone-nav-list">
+                                        <li class="mone-nav-item">
+                                            <a t-attf-class="mone-nav-link #{active_nav == 'about' and 'active' or ''}"
+                                               t-att-href="'#mone-about' if is_home_page else '/#mone-about'">
+                                                <i class="bi bi-arrow-right mone-nav-arrow"/>About
+                                            </a>
+                                        </li>
+                                        <li class="mone-nav-item">
+                                            <a t-attf-class="mone-nav-link #{active_nav == 'services' and 'active' or ''}"
+                                               t-att-href="'#mone-services' if is_home_page else '/#mone-services'">
+                                                <i class="bi bi-arrow-right mone-nav-arrow"/>Services
+                                            </a>
+                                        </li>
+                                        <li class="mone-nav-item">
+                                            <a t-attf-class="mone-nav-link #{active_nav == 'portfolio' and 'active' or ''}"
+                                               t-att-href="'#mone-portfolio' if is_home_page else '/#mone-portfolio'">
+                                                <i class="bi bi-arrow-right mone-nav-arrow"/>Portfolio
+                                            </a>
+                                        </li>
+                                        <li class="mone-nav-item">
+                                            <a t-attf-class="mone-nav-link #{active_nav == 'awards' and 'active' or ''}"
+                                               t-att-href="'#mone-awards' if is_home_page else '/#mone-awards'">
+                                                <i class="bi bi-arrow-right mone-nav-arrow"/>Awards
+                                            </a>
+                                        </li>
+                                        <li class="mone-nav-item">
+                                            <a t-attf-class="mone-nav-link #{active_nav == 'testimonial' and 'active' or ''}"
+                                               t-att-href="'#mone-testimonial' if is_home_page else '/#mone-testimonial'">
+                                                <i class="bi bi-arrow-right mone-nav-arrow"/>Testimonial
+                                            </a>
+                                        </li>
+                                        <li class="mone-nav-item">
+                                            <a t-attf-class="mone-nav-link #{active_nav == 'blog' and 'active' or ''}"
+                                               t-att-href="'#mone-blog' if is_home_page else '/#mone-blog'">
+                                                <i class="bi bi-arrow-right mone-nav-arrow"/>Blog
+                                            </a>
+                                        </li>
+                                        <li class="mone-nav-item">
+                                            <a t-attf-class="mone-nav-link #{active_nav == 'contact' and 'active' or ''}"
+                                               t-att-href="'#mone-contact' if is_home_page else '/#mone-contact'">
+                                                <i class="bi bi-arrow-right mone-nav-arrow"/>Contact
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Main Content -->
+                <div id="mone-portfolio-main">
+                    <t t-out="0"/>
                 </div>
 
-                <!-- Animated Background Blobs -->
-                <div class="blob-bg blob-1"></div>
-                <div class="blob-bg blob-2"></div>
-                <div class="blob-bg blob-3"></div>
-                
-                <!-- Hero Section -->
-                <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
-                    <!-- WebGL Canvas for 3D Background -->
-                    <canvas id="webgl-canvas"></canvas>
-                    <div class="hero-shapes">
-                        <div class="hero-shape"></div>
-                        <div class="hero-shape"></div>
-                        <div class="hero-shape"></div>
-                        <div class="hero-shape"></div>
-                        <div class="hero-shape"></div>
-                    </div>
-                    <div class="hero-container text-center px-3 container"  >
-                        <div class="row justify-content-center">
-                            <div class="col-12">
-                                <h3 class="greeting-text mb-2 text-muted fs-5" style="font-weight: 600; letter-spacing: 2px;">Hi, I am</h3>
-                                <h1 class="portfolio-title display-1 fw-bolder" t-esc="profile.name"/>
-                                <p class="portfolio-subtitle lead fs-4 text-muted mt-3 px-md-3" t-esc="profile.short_intro"/>
-                                <div class="portfolio-social-links mt-4 d-flex justify-content-center align-items-center flex-wrap gap-3">
-                                    <div class="d-flex gap-3">
-                                        <a t-if="profile.linkedin_url" t-att-href="profile.linkedin_url if profile.linkedin_url.startswith('http') else 'https://' + profile.linkedin_url" class="linkedin text-decoration-none shadow-sm" target="_blank" style="border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background-color: #0077b5; color: white;"><i class="fa fa-linkedin"></i></a>
-                                        <a t-if="profile.github_url" t-att-href="profile.github_url if profile.github_url.startswith('http') else 'https://' + profile.github_url" class="github text-decoration-none shadow-sm" target="_blank" style="border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background-color: #333; color: white;"><i class="fa fa-github"></i></a>
-                                    </div>
-                                    <div class="d-flex align-items-center flex-wrap gap-2 ms-md-2" style="border-left: 2px solid rgba(0,0,0,0.1); padding-left: 1rem;">
-                                        <t t-if="profile.total_experience">
-                                            <div class="d-flex align-items-center" style="color: #4b5563; font-size: 1.05rem; font-weight: 500; animation: fadeUp 0.8s ease-out forwards; opacity: 0; transform: translateY(20px);">
-                                                <i class="fa fa-briefcase me-2" style="color: #6366f1;"></i>
-                                                <span class="portfolio-counter-text" t-att-data-text="profile.total_experience"><t t-esc="profile.total_experience"/></span>
-                                            </div>
-                                        </t>
-                                        <t t-set="mod_count" t-value="len(request.env['portfolio.module'].sudo().search([])) if 'portfolio.module' in request.env else 0"/>
-                                        <t t-if="mod_count > 0">
-                                            <div class="d-flex align-items-center" style="color: #4b5563; font-size: 1.05rem; font-weight: 500; animation: fadeUp 0.8s ease-out 0.2s forwards; opacity: 0; transform: translateY(20px);">
-                                                <i class="fa fa-cubes me-2" style="color: #10b981;"></i>
-                                                <span class="portfolio-counter-text" t-att-data-text="str(mod_count) + '+ Modules'"><t t-esc="mod_count"/>+ Modules</span>
-                                            </div>
-                                        </t>
-                                        <style>
-                                            @keyframes fadeUp {
-                                                to {
-                                                    opacity: 1;
-                                                    transform: translateY(0);
-                                                }
-                                            }
-                                        </style>
-                                    </div>
-                                </div>
-                                <div class="mt-5 d-flex justify-content-center"  >
-                                    <a href="/my-modules" class="cta-unique-shape">
-                                        <span class="wave-text">See My Work</span>
-                                        <div class="blue-dot"></div>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <a href="#about" class="scroll-down-indicator">
-                        <span class="small fw-bold mb-1">Scroll Down</span>
-                        <i class="fa fa-angle-down"></i>
+                <!-- Footer -->
+                <footer id="mone-footer" class="mone-footer py-4 py-lg-5 text-center">
+                    <p class="mone-para" t-esc="footer_text"/>
+                </footer>
+
+                <!-- Scroll To Top -->
+                <div id="mone-scrolltotop" class="mone-scrolltotop">
+                    <a class="mone-btn-circle" href="#mone-about" aria-label="Scroll to top">
+                        <i class="bi bi-arrow-up mone-btn-circle-icon"/>
+                        <i class="bi bi-arrow-up mone-btn-circle-icon"/>
                     </a>
-                </section>
+                </div>
+            </div>
+        </t>
+    </template>
 
-                <!-- About Section -->
-                <section id="about" class="about portfolio-section">
-                    <div class="container">
-                        <div class="section-title text-center">
-                            <h2 class="section-heading">About Me</h2>
-                        </div>
-                        <div class="row mt-5">
-                            <div class="col-lg-5 mb-5 mb-lg-0"  >
-                                <div class="profile-image-container">
-                                    <img t-if="profile.image_1920" t-attf-src="/web/image/portfolio.profile/{{profile.id}}/image_1920" class="img-fluid"/>
-                                    <div t-else="" class="profile-img-placeholder text-center p-5 bg-light rounded-4 shadow-sm text-muted">No Image Available</div>
-                                </div>
+    <!-- Imageless Recent Works UI Showcase Card -->
+    <template id="mone_work_project_card" name="Recent Works UI Card">
+        <article class="mone-work-proj">
+            <a t-attf-class="mone-work-shot mone-shot-theme-#{(card_index % 4) + 1}" t-att-href="card_url">
+                <h3 class="mone-work-shot-heading" t-esc="card_title"/>
+                <div class="mone-work-ui" aria-hidden="true">
+                    <span class="mone-work-ui-tile"/>
+                    <span class="mone-work-ui-tile"/>
+                    <span class="mone-work-ui-tile"/>
+                    <span class="mone-work-ui-tile"/>
+                    <span class="mone-work-ui-tile"/>
+                    <span class="mone-work-ui-tile"/>
+                </div>
+                <span class="mone-work-ver" t-esc="card_version"/>
+            </a>
+            <div class="mone-work-cap">
+                <a class="mone-work-cap-title" t-att-href="card_url" t-esc="card_title"/>
+                <span class="mone-work-cap-meta" t-esc="card_meta"/>
+            </div>
+        </article>
+    </template>
+
+    <!-- Main Portfolio Home Page (Mone index.html) -->
+    <template id="portfolio_home_page" name="Portfolio Home Page">
+        <t t-call="portfolio_base.mone_layout_shell">
+            <!-- Hero section (Split Editorial Layout + Orbital Avatar + Infinite Skills Marquee) -->
+            <section id="mone-about" class="mone-hero-v2">
+                <div class="container mone-container">
+                    <div class="row align-items-start g-4 g-lg-5">
+                        <div class="col-12 col-lg-6 col-xl-7 order-lg-1">
+                            <div class="mone-hero-status-pill mone-anim-hero-left mone-anim-delay-1">
+                                <span class="mone-hero-status-dot" aria-hidden="true"/>
+                                <span>Open to new Odoo projects</span>
                             </div>
-                            <div class="col-lg-7 content ps-lg-5"   >
-                                <div t-out="profile.about_me" class="mb-5 lead text-muted"/>
-                                <div class="row info-list">
-                                    <div class="col-lg-6">
-                                        <ul>
-                                            <li t-if="profile.date_of_birth"><i class="fa fa-chevron-right"></i> <strong>Birthday:</strong> <span t-esc="profile.date_of_birth"/></li>
-                                            <li t-if="profile.city or profile.state_id or profile.country_id"><i class="fa fa-chevron-right"></i> <strong>Address:</strong> 
-                                                <span>
-                                                    <t t-esc="profile.city"/> <t t-esc="profile.state_id.name"/> <t t-esc="profile.country_id.name"/>
-                                                </span>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                    <div class="col-lg-6">
-                                        <ul>
-                                            <li t-if="profile.phone"><i class="fa fa-chevron-right"></i> <strong>Phone:</strong> <span t-esc="profile.phone"/></li>
-                                            <li t-if="profile.email"><i class="fa fa-chevron-right"></i> <strong>Email:</strong> <span t-esc="profile.email"/></li>
-                                            <li t-if="profile.total_experience"><i class="fa fa-chevron-right"></i> <strong>Experience:</strong> <span t-esc="profile.total_experience"/></li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="mt-5 d-flex align-items-center">
-                                    <a t-if="profile.resume" t-attf-href="/web/content/portfolio.profile/{{profile.id}}/resume?download=true" class="badge-custom text-decoration-none d-inline-block me-3" target="_blank">
-                                        <i class="fa fa-download me-2"></i> Download Resume
-                                    </a>
-                                    <a id="flying-contact-btn" href="#contact" class="btn btn-outline-primary rounded-pill d-inline-block fw-bold" style="padding: 10px 25px; border-width: 2px;">
-                                        Get in Touch
-                                    </a>
-                                </div>
+
+                            <h1 class="mone-hero-v2-title mone-anim-hero-parallax">
+                                <span class="mone-hero-word-wrap d-block"><span class="mone-hero-word"><span class="mone-stroke-text">Odoo</span> modules</span></span>
+                                <span class="mone-hero-word-wrap d-block"><span class="mone-hero-word">built around</span></span>
+                                <span class="mone-hero-word-wrap d-block"><span class="mone-hero-word mone-text-gradient">how your</span></span>
+                                <span class="mone-hero-word-wrap d-block"><span class="mone-hero-word mone-text-gradient">business runs.</span></span>
+                            </h1>
+
+                            <p class="mone-para mone-hero-v2-bio mone-anim-hero-left mone-anim-delay-2">
+                                <strong class="mone-hero-v2-name" t-esc="hero_name"/> — <t t-esc="biography"/>
+                            </p>
+
+                            <div class="mone-hero-v2-cta mone-anim-hero-left mone-anim-delay-2">
+                                <a class="mone-hero-btn-primary" t-att-href="modules_cta_url">
+                                    <span t-esc="modules_cta_label"/>
+                                    <i class="bi bi-arrow-right"/>
+                                </a>
+                                <a class="mone-hero-btn-secondary"
+                                   t-att-href="resume_url or '#mone-contact'"
+                                   t-att-download="'CV.pdf' if resume_url else None">
+                                    <i t-attf-class="bi #{resume_url and 'bi-download' or 'bi-file-earmark-text'}"/>
+                                    <span>Download CV</span>
+                                </a>
+                            </div>
+
+                            <div t-if="social_links" class="mone-hero-v2-connect mone-anim-hero-left mone-anim-delay-3">
+                                <span class="mone-hero-v2-connect-label">Connect</span>
+                                <ul class="mone-list-inline mone-anim-connect-list mb-0">
+                                    <t t-foreach="social_links" t-as="social">
+                                        <li class="mone-list-inline-item">
+                                            <a class="mone-btn-circle mone-btn-circle-sm"
+                                               t-att-href="social['url']"
+                                               t-att-target="'_blank' if social.get('external') else None"
+                                               t-att-rel="'noopener noreferrer' if social.get('external') else None"
+                                               t-att-aria-label="social['label']"
+                                               t-att-title="social['label']">
+                                                <i t-attf-class="#{social['icon_class']} mone-btn-circle-icon"/>
+                                                <i t-attf-class="#{social['icon_class']} mone-btn-circle-icon"/>
+                                            </a>
+                                        </li>
+                                    </t>
+                                </ul>
                             </div>
                         </div>
-                    </div>
-                </section>
 
-                <!-- Experience Section -->
-                <section id="experience" class="portfolio-section bg-light" t-if="profile.experience_ids">
-                    <div class="container">
-                        <div class="section-title text-center">
-                            <h2 class="section-heading">Experience</h2>
-                        </div>
-                        <div class="portfolio-timeline mt-5"  >
-                            <t t-set="is_left" t-value="True"/>
-                            <t t-foreach="profile.experience_ids" t-as="exp">
-                                <div t-attf-class="portfolio-timeline-container {{ 'left' if is_left else 'right' }}" >
-                                    <div class="portfolio-timeline-content portfolio-card">
-                                        <h4 t-esc="exp.role"/>
-                                        <h5 t-esc="exp.company_name"/>
-                                        <p class="text-muted small mb-4 fw-bold">
-                                            <i class="fa fa-calendar me-2"></i>
-                                            <span t-att-title="exp.start_date">
-                                                <t t-esc="exp.start_date.strftime('%B %Y') if exp.start_date else ''"/>
-                                            </span>
-                                            - 
-                                            <t t-if="exp.is_currently_working">Present</t>
-                                            <t t-else="">
-                                                <span t-att-title="exp.end_date">
-                                                    <t t-esc="exp.end_date.strftime('%B %Y') if exp.end_date else ''"/>
-                                                </span>
-                                            </t>
-                                            <span class="ms-2">(<t t-esc="exp.experience_duration"/>)</span>
-                                        </p>
-                                        <div t-out="exp.description" class="text-secondary"/>
-                                    </div>
+                        <div class="col-12 col-lg-6 col-xl-5 order-lg-2">
+                            <div class="mone-hero-v2-stage mone-anim-hero-right mone-anim-delay-1">
+                                <span class="mone-orbit-chip mone-chip-python">Python</span>
+                                <a class="mone-orbit-card mone-card-latest" t-att-href="latest_module_url">
+                                    <span class="mone-card-kicker">Latest module</span>
+                                    <span class="mone-card-title" t-esc="latest_module_title"/>
+                                </a>
+                                <span class="mone-orbit-chip mone-chip-owl">OWL / JS</span>
+                                <span class="mone-orbit-chip mone-chip-xml">XML</span>
+                                <div class="mone-orbit-card mone-card-code" aria-hidden="true">
+                                    <span class="mone-code-line"><span class="mone-code-kw">class</span> <span class="mone-code-cls">SaleOrder</span>(models.Model):</span>
+                                    <span class="mone-code-line mone-code-indent">_inherit = <span class="mone-code-str">'sale.order'</span></span>
                                 </div>
-                                <t t-set="is_left" t-value="not is_left"/>
-                            </t>
-                        </div>
-                        <div class="text-center mt-5 pt-4" >
-                            <a href="/my-modules" class="cta-kinetic">
-                                <span class="kinetic-text">EXPLORE</span>
-                                <span class="kinetic-text outline">MODULES</span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
+                                <span class="mone-orbit-chip mone-chip-odoo">Odoo 19</span>
 
-                <!-- Education Section -->
-                <section id="education" class="portfolio-section" t-if="profile.education_ids">
-                    <div class="container">
-                        <div class="section-title text-center">
-                            <h2 class="section-heading">Education</h2>
-                        </div>
-                        <div class="row g-4 mt-4">
-                            <t t-foreach="profile.education_ids" t-as="edu">
-                                <div class="col-md-6">
-                                    <div class="portfolio-card edu-card h-100 d-flex align-items-center" >
-                                        <div class="edu-icon-box me-4 flex-shrink-0">
-                                            <i class="fa fa-graduation-cap"></i>
+                                <div class="mone-hero-avatar-float">
+                                    <div class="mone-hero-avatar-motion">
+                                        <div class="mone-hero-avatar mone-anim-hero-avatar">
+                                            <span class="mone-hero-avatar-orbit" aria-hidden="true"/>
+                                            <img class="mone-img mone-hero-avatar-img" loading="eager" t-att-src="avatar_url" t-att-alt="hero_name"/>
                                         </div>
-                                        <div class="edu-content flex-grow-1">
-                                            <h4 class="edu-degree mb-1" t-esc="edu.degree"/>
-                                            <h6 class="edu-school text-muted mb-3" t-esc="edu.school_name"/>
-                                            <div class="d-flex flex-column gap-2 mt-2 text-muted small fw-semibold">
-                                                <span><i class="fa fa-calendar fa-fw me-2 text-primary"></i> 
-                                                    <t t-esc="edu.start_year"/> - <t t-esc="'Present' if edu.is_continue else edu.end_year"/>
-                                                </span>
-                                                <span t-if="edu.score"><i class="fa fa-star fa-fw me-2 text-primary"></i> <t t-esc="edu.score"/></span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </t>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Skills Section -->
-                <section id="skills" class="portfolio-section bg-light" t-if="profile.skill_ids">
-                    <div class="container">
-                        <div class="section-title text-center mb-5" >
-                            <span class="badge rounded-pill bg-light text-primary px-3 py-2 mb-3" style="font-weight: 600; font-size: 0.9rem; background-color: #e0f2fe !important;">Skills &amp; Expertise</span>
-                            <h2 class="display-4 fw-bold text-dark mb-3" style="letter-spacing: -1px; line-height: 1.1;">Technical Proficiency</h2>
-                            <p class="text-muted fs-5 mx-auto" style="line-height: 1.6; max-width: 700px;">A comprehensive overview of the programming languages, frameworks, and tools I leverage to build robust and scalable applications.</p>
-                        </div>
-                        
-                        <div class="row justify-content-center g-4 mt-4">
-                            <t t-foreach="profile.skill_ids" t-as="skill">
-                                <div class="col-lg-4 col-md-6" >
-                                    <div class="skill-card-simple h-100">
-                                        <div class="card-header-modern d-flex align-items-center w-100 mb-2">
-                                            <div class="card-icon-area me-3" style="width: 50px; height: 50px; flex-shrink: 0;">
-                                                <t t-if="skill.icon">
-                                                    <img t-attf-src="/web/image/portfolio.skill/#{skill.id}/icon" alt="Skill Icon" class="skill-icon-img" style="width: 100%; height: 100%; object-fit: contain;"/>
-                                                </t>
-                                                <t t-else="">
-                                                    <i class="fa fa-code" style="font-size: 2rem; color: #0ea5e9;"></i>
-                                                </t>
-                                            </div>
-                                            <h3 class="card-title-modern mb-0 text-dark fw-bold" style="font-size: 1.5rem;" t-esc="skill.name"/>
-                                        </div>
-                                        <hr class="w-100 my-2" style="border-top: 1px solid rgba(0,0,0,0.1); opacity: 1;"/>
-                                        <div class="card-content w-100 mt-2">
-                                            <p class="card-desc-modern text-muted" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 0; text-align: left;" t-esc="skill.description or 'Proficient in this skill.'"/>
-                                        </div>
-                                    </div>
-                                </div>
-                            </t>
-                        </div>
-                        
-                        <div class="text-center mt-5 pt-3"  >
-                            <a href="/my-modules" class="cta-laser-border">
-                                <span>Discover My Odoo Modules <i class="fa fa-arrow-right ms-2"></i></span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Languages Section -->
-                <section id="languages" class="portfolio-section" t-if="profile.language_ids">
-                    <div class="container">
-                        <div class="section-title text-center" >
-                            <h2 class="section-heading">Languages</h2>
-                        </div>
-                        <div class="row g-4 justify-content-center mt-5">
-                            <t t-foreach="profile.language_ids" t-as="plang">
-                                <div class="col-md-3 col-sm-6">
-                                    <div class="lang-card" >
-                                        <div class="lang-icon">
-                                            <i class="fa fa-language"></i>
-                                        </div>
-                                        <h4 class="lang-name" t-esc="plang.name"/>
-                                        
-                                        <!-- Calculate dots based on level -->
-                                        <t t-set="level_map" t-value="{'beginner': 1, 'intermediate': 2, 'professional': 3, 'native': 4}"/>
-                                        <t t-set="level_num" t-value="level_map.get(plang.level, 0)"/>
-                                        
-                                        <div class="lang-dots">
-                                            <t t-foreach="[0, 1, 2, 3]" t-as="i">
-                                                <span t-attf-class="lang-dot #{'active' if i &lt; level_num else ''}"></span>
-                                            </t>
-                                        </div>
-                                        
-                                        <span class="lang-level-text" t-esc="plang.level.title() if plang.level else ''"/>
-                                        
-                                        <!-- Info Icon and Custom Tooltip -->
-                                        <div class="lang-info-icon" t-if="plang.description">
-                                            <i class="fa fa-info-circle"></i>
-                                            <div class="lang-tooltip">
-                                                <t t-esc="plang.description"/>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </t>
-                        </div>
-                    </div>
-                </section>
-                
-                <!-- Contact Section -->
-                <section id="contact" class="portfolio-section" style="position: relative; overflow: hidden;">
-                    <div class="contact-header-wrapper mt-5">
-                        <h1 class="contact-bg-text">CONTACT</h1>
-                        <h2 id="contact-target-text" class="contact-fg-text">GET IN TOUCH</h2>
-                    </div>
-
-                    <div class="container pb-5">
-                        <div class="row mt-5">
-                            <!-- Left Side: Information -->
-                            <div class="col-lg-5 mb-5 mb-lg-0 pe-lg-4 pt-lg-4">
-                                <h3 class="fw-bold mb-4" style="color: #0f172a; font-size: 2rem;">Let's Connect!</h3>
-                                <p class="text-muted mb-5" style="font-size: 1.1rem; line-height: 1.6;">Whether you have an opportunity to discuss, a question to ask, or simply want to say hi, I'd love to hear from you.</p>
-                                
-                                <div class="d-flex align-items-center mb-4">
-                                    <div class="d-flex justify-content-center align-items-center rounded-circle" style="width: 60px; height: 60px; background: rgba(14, 165, 233, 0.1); color: #0ea5e9; font-size: 1.5rem;">
-                                        <i class="fa fa-envelope"></i>
-                                    </div>
-                                    <div class="ms-4">
-                                        <h6 class="mb-1 fw-bold text-uppercase" style="letter-spacing: 1px; color: #64748b; font-size: 0.8rem;">Email Me At</h6>
-                                        <p class="mb-0 fw-bold" style="color: #0f172a; font-size: 1.1rem;" t-esc="profile.email or 'hello@example.com'"></p>
-                                    </div>
-                                </div>
-                                
-                                <div class="d-flex align-items-center mb-4">
-                                    <div class="d-flex justify-content-center align-items-center rounded-circle" style="width: 60px; height: 60px; background: rgba(14, 165, 233, 0.1); color: #0ea5e9; font-size: 1.5rem;">
-                                        <i class="fa fa-phone"></i>
-                                    </div>
-                                    <div class="ms-4">
-                                        <h6 class="mb-1 fw-bold text-uppercase" style="letter-spacing: 1px; color: #64748b; font-size: 0.8rem;">Call Me At</h6>
-                                        <p class="mb-0 fw-bold" style="color: #0f172a; font-size: 1.1rem;" t-esc="profile.phone or '+91 98765 43210'"></p>
-                                    </div>
-                                </div>
-                                
-                                <div class="d-flex align-items-center">
-                                    <div class="d-flex justify-content-center align-items-center rounded-circle" style="width: 60px; height: 60px; background: rgba(14, 165, 233, 0.1); color: #0ea5e9; font-size: 1.5rem;">
-                                        <i class="fa fa-map-marker"></i>
-                                    </div>
-                                    <div class="ms-4">
-                                        <h6 class="mb-1 fw-bold text-uppercase" style="letter-spacing: 1px; color: #64748b; font-size: 0.8rem;">Location</h6>
-                                        <t t-set="loc_parts" t-value="[p for p in [profile.city, profile.state_id.name, profile.country_id.name] if p]"/>
-                                        <p class="mb-0 fw-bold" style="color: #0f172a; font-size: 1.1rem;" t-esc="', '.join(loc_parts) if loc_parts else 'Surat, Gujarat, India'"></p>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Right Side: Form -->
-                            <div class="col-lg-6 offset-lg-1">
-                                <div class="contact-container m-0 w-100" style="padding: 20px 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: none; background: #ffffff;">
+                            <div class="mone-hero-v2-stats mone-anim-hero-right mone-anim-delay-3">
+                                <div class="mone-hero-v2-stat">
+                                    <h2 class="mone-hero-v2-stat-num mone-anim-counter" t-esc="projects_done"/>
+                                    <span class="mone-hero-v2-stat-label">Projects Done</span>
+                                </div>
+                                <div class="mone-hero-v2-stat">
+                                    <h2 class="mone-hero-v2-stat-num mone-anim-counter" t-esc="years_experience"/>
+                                    <span class="mone-hero-v2-stat-label">Years of Experience</span>
+                                </div>
+                                <div class="mone-hero-v2-stat">
+                                    <h2 class="mone-hero-v2-stat-num mone-anim-counter" t-esc="worldwide_clients"/>
+                                    <span class="mone-hero-v2-stat-label">Worldwide Clients</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                                    <!-- Success Message -->
-                                    <div id="ajax-success-message" t-attf-class="text-center py-5 success-animation-container {{ 'd-none' if not submitted else '' }}" style="min-height: 480px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-                                        <div class="success-checkmark mb-4">
-                                            <div class="check-icon">
-                                                <span class="icon-line line-tip"></span>
-                                                <span class="icon-line line-long"></span>
-                                                <div class="icon-circle"></div>
-                                                <div class="icon-fix"></div>
+                <!-- Bottom Skills Marquee -->
+                <div class="mone-hero-marquee">
+                    <div class="mone-hero-marquee-track">
+                        <div class="mone-hero-marquee-group">
+                            <t t-foreach="skills" t-as="skill_name">
+                                <span class="mone-hero-marquee-item" t-esc="skill_name"/>
+                            </t>
+                            <t t-foreach="skills" t-as="skill_name">
+                                <span class="mone-hero-marquee-item" t-esc="skill_name"/>
+                            </t>
+                        </div>
+                        <div class="mone-hero-marquee-group" aria-hidden="true">
+                            <t t-foreach="skills" t-as="skill_name">
+                                <span class="mone-hero-marquee-item" t-esc="skill_name"/>
+                            </t>
+                            <t t-foreach="skills" t-as="skill_name">
+                                <span class="mone-hero-marquee-item" t-esc="skill_name"/>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services section -->
+            <section id="mone-services" class="mone-section">
+                <div class="container mone-container">
+                    <div class="row g-4 g-xl-5">
+                        <div class="col-12 col-xl-4 mone-anim-reveal mone-anim-reveal-left">
+                            <span class="mone-title-heading mone-text-white-04">Services</span>
+                            <h1 class="mone-heading mone-h1 mone-display-3 mone-fw-medium mb-0">What I <span class="mone-text-gradient">Do</span></h1>
+                        </div>
+                        <div class="col-12 col-xl-8">
+                            <div class="row g-4">
+                                <t t-foreach="services" t-as="srv">
+                                    <div class="col-12">
+                                        <div t-attf-class="mone-service-box mone-anim-reveal mone-anim-reveal-up mone-anim-stagger-#{(srv_index % 6) + 1}">
+                                            <div class="mone-service-order">
+                                                <h3 class="mone-heading mone-h3 mone-service-order-heading" t-esc="srv['order']"/>
+                                            </div>
+                                            <div class="mone-service-title">
+                                                <i t-attf-class="#{srv['icon_class']} mone-service-icon"/>
+                                                <h3 class="mone-heading mone-h3 mone-service-title-heading" t-esc="srv['name']"/>
+                                            </div>
+                                            <div class="mone-service-text">
+                                                <p class="mone-para" t-esc="srv['description']"/>
                                             </div>
                                         </div>
-                                        <h3 class="fw-bold mb-2" style="color: #0f172a;">Message Sent!</h3>
-                                        <p class="text-muted">Thank you for reaching out. I'll get back to you as soon as possible.</p>
-                                        <a href="#" onclick="return resetContactForm();" class="btn btn-outline-primary mt-3 px-4 rounded-pill">Send Another Message</a>
                                     </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-                                    <form id="ajax-contact-form" action="/contact/submit" method="post" enctype="multipart/form-data" t-attf-class="{{ 'd-none' if submitted else '' }}" onsubmit="return validateContactForm(this);">
-                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-                                        <input type="hidden" name="redirect_url" value="/?submitted=1#contact"/>
-                                        <div class="row g-2">
-                                            <!-- Name -->
-                                            <div class="col-md-12">
-                                                <label for="name" class="form-label fw-bold text-muted small mb-1">Full Name <span class="text-danger">*</span></label>
-                                                <input type="text" class="form-control form-control-sm" id="name" name="name" placeholder="John Doe" required="required"/>
-                                            </div>
-                                            
-                                            <!-- Email -->
-                                            <div class="col-md-6">
-                                                <label for="email" class="form-label fw-bold text-muted small mb-1">Email Address</label>
-                                                <input type="email" class="form-control form-control-sm" id="email" name="email" placeholder="john@example.com"/>
-                                            </div>
-                                            
-                                            <!-- Phone -->
-                                            <div class="col-md-6">
-                                                <label for="phone" class="form-label fw-bold text-muted small mb-1">Phone Number</label>
-                                                <input type="tel" class="form-control form-control-sm" id="phone" name="phone" placeholder="+1 (234) 567-8900"/>
-                                                <div class="form-text mt-0" style="font-size: 0.7rem;"><i class="fa fa-info-circle"></i> Email or phone required</div>
-                                            </div>
+            <!-- Clients section -->
+            <section id="mone-clients" class="mone-section pt-0">
+                <div class="container mone-container">
+                    <div class="swiper mone-clients-slider mone-anim-reveal mone-anim-reveal-up">
+                        <div class="swiper-wrapper">
+                            <t t-foreach="client_logos" t-as="client">
+                                <div class="swiper-slide">
+                                    <div class="mone-client-box">
+                                        <a class="mone-client-link"
+                                           t-att-href="client['url']"
+                                           t-att-target="'_blank' if client['url'] != '#' else None"
+                                           t-att-rel="'noopener noreferrer' if client['url'] != '#' else None">
+                                            <img class="mone-img mone-client-img" loading="eager" t-att-src="client['logo_url']" t-att-alt="client['name']"/>
+                                        </a>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-                                            <!-- Description -->
-                                            <div class="col-12">
-                                                <label for="description" class="form-label fw-bold text-muted small mb-1">Message <span class="text-danger">*</span></label>
-                                                <textarea class="form-control form-control-sm" id="description" name="description" rows="2" placeholder="How can I help you?" required="required"></textarea>
-                                            </div>
+            <!-- Portfolio section (Recent Works Pinned Scroll Showcase) -->
+            <section id="mone-portfolio" class="mone-works" aria-label="Recent works">
+                <div class="mone-works-stage">
+                    <div class="mone-works-top">
+                        <h2 class="mone-works-title">Recent works</h2>
+                        <div class="mone-works-top-right">
+                            <div id="mone-portfolio-controls" class="mone-works-controls">
+                                <div class="mone-works-prev mone-btn-circle mone-btn-circle-sm mone-cursor-link" role="button" tabindex="0" aria-label="Previous work">
+                                    <i class="bi bi-arrow-left mone-btn-circle-icon"/>
+                                    <i class="bi bi-arrow-left mone-btn-circle-icon"/>
+                                </div>
+                                <div class="mone-works-next mone-btn-circle mone-btn-circle-sm mone-cursor-link" role="button" tabindex="0" aria-label="Next work">
+                                    <i class="bi bi-arrow-right mone-btn-circle-icon"/>
+                                    <i class="bi bi-arrow-right mone-btn-circle-icon"/>
+                                </div>
+                            </div>
+                            <span class="mone-works-count">
+                                <span id="mone-works-cur" class="mone-works-cur">01</span> / <span id="mone-works-total" t-esc="'%02d' % len(projects)"/>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="mone-works-bar">
+                        <span id="mone-works-bar-fill" class="mone-works-bar-fill"/>
+                    </div>
+                    <div id="mone-portfolio-slides" class="mone-works-slides">
+                        <t t-foreach="projects" t-as="project">
+                            <t t-call="portfolio_base.mone_work_project_card">
+                                <t t-set="card_index" t-value="project_index"/>
+                                <t t-set="card_title" t-value="project['title']"/>
+                                <t t-set="card_url" t-value="project['url']"/>
+                                <t t-set="card_version" t-value="project.get('version_label') or 'Version 19.0.0'"/>
+                                <t t-set="card_meta" t-value="project.get('meta_label') or 'Odoo 19.0 · Module'"/>
+                            </t>
+                        </t>
+                    </div>
+                </div>
+            </section>
 
-                                            <!-- Custom File Attachment UI -->
-                                            <div class="col-12">
-                                                <label class="form-label fw-bold text-muted small mb-1">Attach files (Images/PDFs)</label>
-                                                
-                                                <div class="custom-file-upload-wrapper">
-                                                    <div class="upload-dropzone" id="upload-dropzone" onclick="document.getElementById('attachment').click()">
-                                                        <i class="fa fa-cloud-upload fa-2x mb-2 text-primary"></i>
-                                                        <p class="mb-0 fw-bold" style="color: #334155;">Click to select files or drag and drop</p>
-                                                        <p class="text-muted small mb-0">Images, Videos, PDFs, or ZIPs up to 10MB</p>
-                                                    </div>
-                                                    
-                                                    <!-- Hidden actual input -->
-                                                    <input type="file" id="attachment" name="attachment" accept="image/*,video/*,.pdf,.zip" multiple="multiple" style="display: none;" onchange="handleFilesSelected(event)"/>
-                                                    
-                                                    <!-- Preview Container -->
-                                                    <div id="file-preview-container" class="mt-3 d-flex flex-wrap gap-2"></div>
+            <!-- Awards section -->
+            <section id="mone-awards" class="mone-section pb-0">
+                <div class="container mone-container">
+                    <div class="row g-4 g-xl-5">
+                        <div class="col-12 col-xl-4 mone-anim-reveal mone-anim-reveal-left">
+                            <span class="mone-title-heading mone-text-white-04">Achievements</span>
+                            <h1 class="mone-heading mone-h1 mone-display-3 mone-fw-medium mb-0">Awa<span class="mone-text-gradient">rds</span></h1>
+                        </div>
+                        <div class="col-12 col-xl-8">
+                            <div class="row g-4">
+                                <t t-foreach="awards" t-as="award">
+                                    <div class="col-12 col-md-6">
+                                        <div t-attf-class="mone-fancy-box mone-anim-reveal mone-anim-reveal-up mone-anim-stagger-#{(award_index % 6) + 1}">
+                                            <h4 class="mone-heading mone-h4" t-esc="award['name']"/>
+                                            <h6 class="mone-heading mone-h6 mone-sm-heading mone-text-white-04 mb-2" t-esc="award['year']"/>
+                                            <p class="mone-para" t-esc="award['description']"/>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonial section -->
+            <section id="mone-testimonial" class="mone-section">
+                <div class="container mone-container">
+                    <div class="swiper mone-testimonial-slider mone-anim-reveal mone-anim-reveal-scale">
+                        <div class="swiper-wrapper">
+                            <t t-foreach="testimonials" t-as="item">
+                                <div class="swiper-slide">
+                                    <div class="mone-testimonial-box">
+                                        <div class="mone-testimonial-avatar">
+                                            <img class="mone-img mone-testimonial-avatar-img" loading="eager" t-att-src="item['avatar_url']" t-att-alt="item['name']"/>
+                                        </div>
+                                        <div class="mone-testimonial-content">
+                                            <div class="mb-3">
+                                                <h3 class="mone-heading mone-h3" t-esc="item['name']"/>
+                                                <span class="mone-sm-heading mone-text-white mone-testimonial-role" t-esc="item['role']"/>
+                                            </div>
+                                            <p class="mone-para mone-fs-4 mone-fw-normal fst-italic mone-line-height-140" t-esc="item['quote']"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                        <div class="mone-swiper-testimonial-pagination"/>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Blog section -->
+            <section id="mone-blog" class="mone-section-box">
+                <div class="mone-section-sm mone-bg-dark mone-border-radius-1">
+                    <div class="container mone-container">
+                        <div class="row">
+                            <div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2 mone-anim-reveal mone-anim-reveal-up">
+                                <span class="mone-title-heading mone-text-white-04">Journal</span>
+                                <h1 class="mone-heading mone-h1 mone-display-3 mone-fw-medium">Blog <span class="mone-text-gradient">Posts</span></h1>
+                                <p class="mone-para" t-esc="blog_description"/>
+                                <div class="mt-4">
+                                    <div class="mone-swiper-blog-prev mone-btn-circle mone-cursor-link" role="button" tabindex="0" aria-label="Previous blog post">
+                                        <i class="bi bi-arrow-left mone-btn-circle-icon"/>
+                                        <i class="bi bi-arrow-left mone-btn-circle-icon"/>
+                                    </div>
+                                    <div class="mone-swiper-blog-next mone-btn-circle mone-cursor-link" role="button" tabindex="0" aria-label="Next blog post">
+                                        <i class="bi bi-arrow-right mone-btn-circle-icon"/>
+                                        <i class="bi bi-arrow-right mone-btn-circle-icon"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper mone-blog-slider mt-4 mt-lg-5 mone-anim-reveal mone-anim-reveal-scale mone-anim-stagger-2">
+                            <div class="swiper-wrapper">
+                                <t t-foreach="blog_posts" t-as="post">
+                                    <div class="swiper-slide">
+                                        <div class="mone-blog-post-box">
+                                            <div class="mone-blog-post-img">
+                                                <a class="mone-blog-post-img-link" t-att-href="post['url']">
+                                                    <img class="mone-img mone-blog-thumb" loading="eager" t-att-src="post['image_url']" t-att-alt="post['title']"/>
+                                                </a>
+                                                <div class="mone-blog-post-category">
+                                                    <a class="mone-blog-category-link" t-att-href="post['url']">
+                                                        <span class="mone-blog-category-text" t-att-data-text="post['category']" t-esc="post['category']"/>
+                                                    </a>
                                                 </div>
                                             </div>
-
-                                            <!-- Submit -->
-                                            <div class="col-12 text-center mt-2">
-                                                <button type="submit" class="btn btn-send btn-sm w-100" style="padding: 8px 20px;"><i class="fa fa-paper-plane me-2"></i> Send Message</button>
+                                            <div class="mt-4">
+                                                <ul class="mone-list-inline-dot mone-sm-heading mone-text-white mb-2">
+                                                    <li class="mone-list-inline-dot-item">
+                                                        <a class="mone-link mone-link-hover" t-att-href="post['url']">
+                                                            <span class="mone-link-hover-text" t-att-data-text="post['author']" t-esc="post['author']"/>
+                                                        </a>
+                                                    </li>
+                                                    <li class="mone-list-inline-dot-item">
+                                                        <a class="mone-link mone-link-hover" t-att-href="post['url']">
+                                                            <span class="mone-link-hover-text" t-att-data-text="post['date_label']" t-esc="post['date_label']"/>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                                <h2 class="mone-heading mone-h2 mb-0">
+                                                    <a class="mone-blog-caption" t-att-href="post['url']">
+                                                        <i class="bi bi-arrow-right mone-caption-arrow"/>
+                                                        <t t-esc="post['title']"/>
+                                                    </a>
+                                                </h2>
                                             </div>
                                         </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                
-                <!-- Exit Intent Modal -->
-                <div class="modal fade" id="exitIntentModal" tabindex="-1" aria-hidden="true">
-                    <div class="modal-dialog modal-dialog-centered">
-                        <div class="modal-content text-center p-4 shadow-lg border-0" style="border-radius: 20px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);">
-                            <div class="modal-body pb-0">
-                                <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
-                                <div class="mb-4">
-                                    <i class="fa fa-cubes fa-4x" style="color: #3b82f6;"></i>
-                                </div>
-                                <h3 class="fw-bold mb-3" style="color: #0f172a;">Wait! Have you seen my modules?</h3>
-                                <p class="text-muted mb-4">Before you go, check out my custom Odoo modules and technical solutions that I have built.</p>
-                                <a href="/my-modules" class="btn btn-primary rounded-pill fw-bold px-5 py-2 mb-3 w-100 shadow-sm" style="background: linear-gradient(135deg, #3b82f6, #2563eb); border: none;">Explore My Modules <i class="fa fa-arrow-right ms-2"></i></a>
-                                <button type="button" class="btn btn-link text-muted text-decoration-none" data-bs-dismiss="modal">Maybe later</button>
+                                    </div>
+                                </t>
                             </div>
                         </div>
                     </div>
                 </div>
+            </section>
 
-            </div>
-            <div t-else="" class="container text-center d-flex flex-column justify-content-center align-items-center" style="min-height: 100vh;">
-                <h1 class="text-muted fw-bold mb-4" style="font-size: 3rem;">No Portfolio Found</h1>
-                <p class="text-secondary lead">Please log into the Odoo backend and create a Portfolio Profile to view it here.</p>
-            </div>
+            <!-- Contact section -->
+            <section id="mone-contact" class="mone-section pb-0">
+                <div class="container mone-container">
+                    <div class="row g-4 g-xl-5">
+                        <div class="col-12 col-xl-4 mone-anim-reveal mone-anim-reveal-left">
+                            <span class="mone-title-heading mone-text-white-04">Contact</span>
+                            <h1 class="mone-heading mone-h1 mone-display-3 mone-fw-medium mb-0">Let's <span class="mone-text-gradient">Talk</span></h1>
+                        </div>
+                        <div class="col-12 col-xl-8 mone-anim-reveal mone-anim-reveal-right mone-anim-stagger-2">
+                            <div class="row g-4 g-lg-5">
+                                <div class="col-12 col-md-6">
+                                    <h6 class="mone-heading mone-h6 mone-sm-heading">Email:</h6>
+                                    <h3 class="mone-heading mone-h3 mb-0" t-esc="contact_email"/>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <h6 class="mone-heading mone-h6 mone-sm-heading">Call:</h6>
+                                    <h3 class="mone-heading mone-h3 mb-0" t-esc="contact_phone"/>
+                                </div>
+                            </div>
+                            <div class="mone-contact-form mt-4 mt-lg-5 text-xl-end">
+                                <form method="post" action="/contact/submit/ajax" id="mone-contactform" novalidate="novalidate">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <input type="hidden" name="contact_guard" t-att-value="contact_guard"/>
+                                    <div class="mone-hp-field" aria-hidden="true">
+                                        <label for="mone-hp-website">Website</label>
+                                        <input type="text" id="mone-hp-website" name="company_website" tabindex="-1" autocomplete="new-password"/>
+                                        <label for="mone-hp-fax">Fax</label>
+                                        <input type="text" id="mone-hp-fax" name="fax_number" tabindex="-1" autocomplete="new-password"/>
+                                    </div>
+                                    <div class="row gx-3 gy-0">
+                                        <div class="col-12 col-md-6">
+                                            <input class="mone-input" type="text" id="mone-contact-name" name="name" placeholder="Name" required="required"/>
+                                        </div>
+                                        <div class="col-12 col-md-6">
+                                            <input class="mone-input" type="email" id="mone-contact-email" name="email" placeholder="E-Mail" required="required"/>
+                                        </div>
+                                    </div>
+                                    <input class="mone-input" type="text" id="mone-contact-subject" name="subject" placeholder="Subject" required="required"/>
+                                    <textarea class="mone-textarea" name="message" id="mone-contact-message" placeholder="Message" required="required"/>
+                                    <div t-if="turnstile_site_key" class="mone-turnstile-wrap">
+                                        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async="async" defer="defer"/>
+                                        <div class="cf-turnstile" t-att-data-sitekey="turnstile_site_key" data-action="portfolio_contact" data-response-field-name="turnstile_captcha"/>
+                                    </div>
+                                    <button class="mone-btn mone-btn-dot" type="submit">
+                                        <span class="mone-btn-text" data-text="Send Message">Send Message</span>
+                                    </button>
+                                </form>
+                                <div class="mone-submit-result">
+                                    <span id="mone-contact-success" class="mone-result-msg">Thank you! Your Message has been sent.</span>
+                                    <span id="mone-contact-error" class="mone-result-msg">Something went wrong, Please try again!</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="mone-map1"
+                         class="mone-gmap mone-gmap-md mone-border-radius-1 mt-5 mone-anim-reveal mone-anim-reveal-up"
+                         t-att-data-latitude="map_latitude"
+                         t-att-data-longitude="map_longitude"
+                         t-att-data-api-key="google_maps_api_key"/>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <!-- Portfolio Single Page (Mone portfolio-single.html) -->
+    <template id="portfolio_project_single" name="Portfolio Project Single Page">
+        <t t-call="portfolio_base.mone_layout_shell">
+            <section class="mone-section">
+                <div class="container mone-container">
+                    <div class="row">
+                        <div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2">
+                            <h1 class="mone-heading mone-h1 mone-display-3 mone-fw-medium">
+                                <t t-if="item['split_title_start']">
+                                    <t t-esc="item['split_title_start']"/> <span class="mone-text-gradient" t-esc="item['split_title_end']"/>
+                                </t>
+                                <t t-else="">
+                                    <span class="mone-text-gradient" t-esc="item['title']"/>
+                                </t>
+                            </h1>
+                            <p class="mone-para" t-esc="item['short_description']"/>
+                        </div>
+                    </div>
+                    <div class="row g-4 mt-5">
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <div class="mone-fancy-box">
+                                <h6 class="mone-heading mone-h6 mone-sm-heading mb-1">Services:</h6>
+                                <ul class="mone-list-inline-dot">
+                                    <t t-foreach="item['services']" t-as="srv_label">
+                                        <li class="mone-list-inline-dot-item" t-esc="srv_label"/>
+                                    </t>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <div class="mone-fancy-box">
+                                <h6 class="mone-heading mone-h6 mone-sm-heading mb-1">Client:</h6>
+                                <p class="mone-para" t-esc="item['client']"/>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <div class="mone-fancy-box">
+                                <h6 class="mone-heading mone-h6 mone-sm-heading mb-1">Project link:</h6>
+                                <a class="mone-link mone-link-hover"
+                                   t-att-href="item['project_href']"
+                                   t-att-target="'_blank' if item['project_href'] not in ('#', '#mone-contact') else None"
+                                   t-att-rel="'noopener noreferrer' if item['project_href'] not in ('#', '#mone-contact') else None">
+                                    <span class="mone-link-hover-text" t-att-data-text="item['project_link']" t-esc="item['project_link']"/>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <div class="mone-fancy-box">
+                                <h6 class="mone-heading mone-h6 mone-sm-heading mb-1">Duration:</h6>
+                                <p class="mone-para" t-esc="item['duration']"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mone-section-box">
+                <div class="mone-section-sm mone-bg-dark mone-border-radius-1">
+                    <div class="container mone-container">
+                        <div class="row">
+                            <div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2">
+                                <div t-if="item.get('body_html')" t-out="item['body_html']" class="mone-single-rich-content"/>
+                                <p t-else="" class="mone-para" t-esc="item.get('body_text')"/>
+                            </div>
+                        </div>
+                        <div class="row g-4 g-lg-5 mt-1">
+                            <div class="col-12">
+                                <img class="mone-img mone-border-radius mone-single-media-img" t-att-src="item['wide_image_url']" t-att-alt="item['title']"/>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <a class="mone-lightbox-image-box mone-border-radius" t-att-href="item['gallery_image_url']">
+                                    <img class="mone-img mone-lightbox-thumb" t-att-src="item['gallery_image_url']" t-att-alt="item['title']"/>
+                                    <div class="mone-lightbox-icon">
+                                        <i class="bi bi-arrows-fullscreen mone-icon"/>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <a t-if="item.get('video_url')" class="mone-lightbox-media-box mone-border-radius mone-icon-lg" t-att-href="item['video_url']">
+                                    <img class="mone-img mone-lightbox-thumb" t-att-src="item['video_image_url']" t-att-alt="item['title']"/>
+                                    <div class="mone-lightbox-icon">
+                                        <i class="bi bi-play-fill mone-icon"/>
+                                    </div>
+                                </a>
+                                <a t-else="" class="mone-lightbox-image-box mone-border-radius" t-att-href="item['video_image_url']">
+                                    <img class="mone-img mone-lightbox-thumb" t-att-src="item['video_image_url']" t-att-alt="item['title']"/>
+                                    <div class="mone-lightbox-icon">
+                                        <i class="bi bi-arrows-fullscreen mone-icon"/>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="row mt-5">
+                            <div class="col-6">
+                                <a class="mone-btn" t-att-href="prev_url">
+                                    <span class="mone-btn-text" data-text="Prev Project">Prev Project</span>
+                                </a>
+                            </div>
+                            <div class="col-6 text-end">
+                                <a class="mone-btn" t-att-href="next_url">
+                                    <span class="mone-btn-text" data-text="Next Project">Next Project</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <!-- Blog Single Page (Mone blog-single.html) -->
+    <template id="portfolio_blog_single" name="Portfolio Blog Single Page">
+        <t t-call="portfolio_base.mone_layout_shell">
+            <section class="mone-section">
+                <div class="container mone-container">
+                    <div class="row">
+                        <div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2">
+                            <h1 class="mone-heading mone-h1 mone-display-3 mone-fw-medium">
+                                <t t-if="item['split_title_start']">
+                                    <t t-esc="item['split_title_start']"/> <span class="mone-text-gradient" t-esc="item['split_title_end']"/>
+                                </t>
+                                <t t-else="">
+                                    <span class="mone-text-gradient" t-esc="item['title']"/>
+                                </t>
+                            </h1>
+                            <p class="mone-para" t-esc="item['short_description']"/>
+                        </div>
+                    </div>
+                    <div class="row g-4 mt-5">
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <div class="mone-fancy-box">
+                                <h6 class="mone-heading mone-h6 mone-sm-heading mb-1">Category:</h6>
+                                <ul class="mone-list-inline-dot">
+                                    <li class="mone-list-inline-dot-item">
+                                        <a class="mone-link" href="/#mone-blog" t-esc="item['category']"/>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <div class="mone-fancy-box">
+                                <h6 class="mone-heading mone-h6 mone-sm-heading mb-1">Posted by:</h6>
+                                <p class="mone-para" t-esc="item['author_plain']"/>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <div class="mone-fancy-box">
+                                <h6 class="mone-heading mone-h6 mone-sm-heading mb-1">Tags:</h6>
+                                <ul class="mone-list-inline-dot">
+                                    <t t-foreach="item['tags']" t-as="tag_label">
+                                        <li class="mone-list-inline-dot-item">
+                                            <a class="mone-link" href="/#mone-blog" t-esc="tag_label"/>
+                                        </li>
+                                    </t>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <div class="mone-fancy-box">
+                                <h6 class="mone-heading mone-h6 mone-sm-heading mb-1">Posted on:</h6>
+                                <p class="mone-para" t-esc="item['detail_date']"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mone-section-box">
+                <div class="mone-section-sm mone-bg-dark mone-border-radius-1">
+                    <div class="container mone-container">
+                        <div class="row">
+                            <div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2">
+                                <div t-if="item.get('body_html')" t-out="item['body_html']" class="mone-single-rich-content"/>
+                                <p t-else="" class="mone-para" t-esc="item.get('body_text')"/>
+                            </div>
+                        </div>
+                        <div class="row g-4 g-lg-5 mt-1">
+                            <div class="col-12">
+                                <img class="mone-img mone-border-radius mone-single-media-img" t-att-src="item['wide_image_url']" t-att-alt="item['title']"/>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <a class="mone-lightbox-image-box mone-border-radius" t-att-href="item['gallery_image_url']">
+                                    <img class="mone-img mone-lightbox-thumb" t-att-src="item['gallery_image_url']" t-att-alt="item['title']"/>
+                                    <div class="mone-lightbox-icon">
+                                        <i class="bi bi-arrows-fullscreen mone-icon"/>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <a t-if="item.get('video_url')" class="mone-lightbox-media-box mone-border-radius mone-icon-lg" t-att-href="item['video_url']">
+                                    <img class="mone-img mone-lightbox-thumb" t-att-src="item['video_image_url']" t-att-alt="item['title']"/>
+                                    <div class="mone-lightbox-icon">
+                                        <i class="bi bi-play-fill mone-icon"/>
+                                    </div>
+                                </a>
+                                <a t-else="" class="mone-lightbox-image-box mone-border-radius" t-att-href="item['video_image_url']">
+                                    <img class="mone-img mone-lightbox-thumb" t-att-src="item['video_image_url']" t-att-alt="item['title']"/>
+                                    <div class="mone-lightbox-icon">
+                                        <i class="bi bi-arrows-fullscreen mone-icon"/>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="row mt-5">
+                            <div class="col-6">
+                                <a class="mone-btn" t-att-href="prev_url">
+                                    <span class="mone-btn-text" data-text="Prev Post">Prev Post</span>
+                                </a>
+                            </div>
+                            <div class="col-6 text-end">
+                                <a class="mone-btn" t-att-href="next_url">
+                                    <span class="mone-btn-text" data-text="Next Post">Next Post</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </t>
     </template>
 

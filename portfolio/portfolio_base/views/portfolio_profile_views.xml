@@ -57,14 +57,159 @@
                     <notebook>
                         <page string="General info" name="general_info">
                             <group>
-                                <field name="short_intro" placeholder="A brief introduction about yourself..."/>
-                                <field name="linkedin_url" widget="url"/>
-                                <field name="github_url" widget="url"/>
-                                <field name="resume_name" invisible="1"/>
-                                <field name="resume" filename="resume_name" widget="binary"/>
+                                <group>
+                                    <field name="brand_name" placeholder="e.g. Mone"/>
+                                    <field name="short_intro" placeholder="A brief introduction about yourself..."/>
+                                    <field name="linkedin_url" widget="url"/>
+                                    <field name="github_url" widget="url"/>
+                                    <field name="facebook_url" widget="url"/>
+                                    <field name="twitter_url" widget="url"/>
+                                    <field name="instagram_url" widget="url"/>
+                                </group>
+                                <group>
+                                    <field name="projects_done" placeholder="e.g. 432"/>
+                                    <field name="years_experience_display" placeholder="e.g. 13+"/>
+                                    <field name="worldwide_clients" placeholder="e.g. 900"/>
+                                    <field name="resume_name" invisible="1"/>
+                                    <field name="resume" filename="resume_name" widget="binary"/>
+                                    <field name="footer_text" placeholder="e.g. © 2026 Amul Babariya, All Rights Reserved."/>
+                                </group>
+                            </group>
+                            <separator string="Section Descriptions &amp; Map Settings"/>
+                            <group>
+                                <group>
+                                    <field name="portfolio_description"/>
+                                    <field name="blog_description"/>
+                                </group>
+                                <group>
+                                    <field name="map_latitude"/>
+                                    <field name="map_longitude"/>
+                                    <field name="google_maps_api_key" password="True"/>
+                                </group>
                             </group>
                             <separator string="About Me"/>
                             <field name="about_me" widget="html"/>
+                        </page>
+                        <page string="Services" name="services">
+                            <field name="service_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="order_label" placeholder="01/"/>
+                                    <field name="icon_class" placeholder="bi bi-brush"/>
+                                    <field name="name"/>
+                                    <field name="description"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Client Logos" name="client_logos">
+                            <field name="client_logo_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="logo" widget="image" options="{'size': [64, 32]}"/>
+                                    <field name="url" widget="url"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Projects" name="projects">
+                            <field name="project_ids">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="categories"/>
+                                    <field name="client_name"/>
+                                    <field name="duration"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="name"/>
+                                            <field name="categories"/>
+                                            <field name="services_summary"/>
+                                            <field name="client_name"/>
+                                            <field name="project_url" widget="url"/>
+                                            <field name="duration"/>
+                                        </group>
+                                        <group>
+                                            <field name="image" widget="image" options="{'size': [160, 100]}"/>
+                                            <field name="wide_image" widget="image" options="{'size': [160, 90]}"/>
+                                            <field name="gallery_image" widget="image" options="{'size': [160, 100]}"/>
+                                            <field name="video_image" widget="image" options="{'size': [160, 100]}"/>
+                                            <field name="video_url" widget="url"/>
+                                        </group>
+                                    </group>
+                                    <separator string="Short Description"/>
+                                    <field name="short_description"/>
+                                    <separator string="Detailed Description"/>
+                                    <field name="description" widget="html"/>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Awards" name="awards">
+                            <field name="award_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="year"/>
+                                    <field name="description"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Testimonials" name="testimonials">
+                            <field name="testimonial_ids">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="role"/>
+                                    <field name="avatar" widget="image" options="{'size': [40, 40]}"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="name"/>
+                                            <field name="role"/>
+                                        </group>
+                                        <group>
+                                            <field name="avatar" widget="image" options="{'size': [120, 120]}"/>
+                                        </group>
+                                    </group>
+                                    <separator string="Quote"/>
+                                    <field name="quote"/>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Blog Posts" name="blog_posts">
+                            <field name="blog_post_ids">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="category"/>
+                                    <field name="author_name"/>
+                                    <field name="published_label"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="name"/>
+                                            <field name="category"/>
+                                            <field name="author_name"/>
+                                            <field name="published_label"/>
+                                            <field name="tags"/>
+                                        </group>
+                                        <group>
+                                            <field name="image" widget="image" options="{'size': [160, 100]}"/>
+                                            <field name="wide_image" widget="image" options="{'size': [160, 90]}"/>
+                                            <field name="gallery_image" widget="image" options="{'size': [160, 100]}"/>
+                                            <field name="video_image" widget="image" options="{'size': [160, 100]}"/>
+                                            <field name="video_url" widget="url"/>
+                                        </group>
+                                    </group>
+                                    <separator string="Summary"/>
+                                    <field name="short_description"/>
+                                    <separator string="Article Content"/>
+                                    <field name="content" widget="html"/>
+                                </form>
+                            </field>
                         </page>
                         <page string="Experience" name="experience">
                             <field name="experience_ids">

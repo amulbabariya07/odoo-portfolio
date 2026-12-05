@@ -1,0 +1,978 @@
+/*------------------------------------------------
+ * Mone Portfolio Section & Component Styles (Scoped with unique mone-* classes)
+ * Matches Mone v1.0.1 theme.css exactly without global selector conflicts.
+ *------------------------------------------------*/
+
+/*------------------------------------------------
+  8. Header Menu
+-------------------------------------------------*/
+.mone-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 991;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.mone-header .mone-header-container {
+  padding: 0 10px;
+}
+
+.mone-header .mone-header-wrapper {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.mone-header .mone-header-logo {
+  display: inline-flex;
+}
+
+.mone-header .mone-header-logo-heading {
+  margin-bottom: 0;
+}
+
+.mone-header .mone-header-logo-link {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.mone-header .mone-header-logo-img {
+  max-height: 42px;
+}
+
+.mone-header .mone-header-nav {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mone-header .mone-nav-box {
+  z-index: 991;
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  -webkit-transform: translateY(5px);
+  transform: translateY(5px);
+  top: 60px;
+  right: 0;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: 0.5em;
+  -webkit-box-shadow: 0 8px 24px 0 rgba(22, 24, 26, 0.07);
+  box-shadow: 0 8px 24px 0 rgba(22, 24, 26, 0.07);
+  padding: 26px 30px;
+  text-align: left;
+  -webkit-transition: linear 0.1s;
+  transition: linear 0.1s;
+}
+
+.mone-header .mone-nav-box:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #ff82f3;
+  background-image: linear-gradient(45deg, #ff82f3 0%, #7b13ff 50%, #400d64 100%);
+  width: 100%;
+  height: 100%;
+  border-radius: 0.5em;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.mone-header .mone-nav-box.mone-show {
+  -webkit-transform: translateY(0);
+  transform: translateY(0);
+  visibility: visible;
+  opacity: 1;
+}
+
+.mone-header .mone-nav-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mone-header .mone-nav-item {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  font-family: "Mone Outfit", "Outfit", sans-serif;
+  font-size: 1.25rem;
+}
+
+.mone-header .mone-nav-item:last-child {
+  margin-bottom: 0;
+}
+
+.mone-header .mone-nav-link {
+  position: relative;
+  display: block;
+  padding: 0;
+  color: #ffffff;
+  text-decoration: none;
+  -webkit-transition: ease-out 0.2s;
+  transition: ease-out 0.2s;
+}
+
+.mone-header .mone-nav-link .mone-nav-arrow {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+  visibility: hidden;
+  opacity: 0;
+  -webkit-transition: linear 0.1s;
+  transition: linear 0.1s;
+}
+
+.mone-header .mone-nav-link:hover,
+.mone-header .mone-nav-link:focus,
+.mone-header .mone-nav-link.active,
+.mone-header .mone-nav-link.mone-active {
+  padding-left: 26px;
+  color: #ffffff;
+}
+
+.mone-header .mone-nav-link:hover .mone-nav-arrow,
+.mone-header .mone-nav-link.active .mone-nav-arrow,
+.mone-header .mone-nav-link.mone-active .mone-nav-arrow {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (max-width: 1199.98px) {
+  .mone-header {
+    padding: 16px 0;
+  }
+  .mone-header .mone-nav-box {
+    top: 56px;
+  }
+}
+
+@media (min-width: 992px) {
+  .mone-header .mone-header-wrapper {
+    padding: 0 20px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .mone-header .mone-header-wrapper {
+    padding: 0 30px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .mone-header .mone-header-wrapper {
+    padding: 0 40px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .mone-header .mone-header-wrapper {
+    padding: 0 50px;
+  }
+}
+
+/*------------------------------------------------
+  9. Services
+-------------------------------------------------*/
+.mone-service-box {
+  z-index: 1;
+  position: relative;
+  overflow: hidden;
+  background: #181a1c;
+  padding: 30px;
+  border-radius: 0.5em;
+}
+
+.mone-service-box:before {
+  z-index: -1;
+  content: '';
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #ff82f3;
+  background-image: linear-gradient(45deg, #ff82f3 0%, #7b13ff 50%, #400d64 100%);
+  width: 100%;
+  height: 100%;
+  -webkit-transition: linear 0.1s;
+  transition: linear 0.1s;
+}
+
+.mone-service-box:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-color: #ff82f3;
+  background-image: linear-gradient(45deg, #ff82f3 0%, #7b13ff 50%, #400d64 100%);
+  width: 100%;
+  height: 2px;
+  -webkit-transition: linear 0.1s;
+  transition: linear 0.1s;
+}
+
+.mone-service-box .mone-service-order-heading {
+  margin: 0;
+}
+
+.mone-service-box .mone-service-title-heading {
+  display: inline-flex;
+  margin-bottom: 0;
+}
+
+.mone-service-box .mone-service-icon {
+  display: inline-flex;
+  font-size: 2em;
+  padding-right: 16px;
+  color: #ffffff;
+}
+
+.mone-service-box:hover:before {
+  visibility: visible;
+  opacity: 0.1;
+}
+
+@media (max-width: 991.98px) {
+  .mone-service-box {
+    padding: 20px;
+  }
+  .mone-service-box .mone-service-order {
+    margin-bottom: 12px;
+  }
+  .mone-service-box .mone-service-title {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .mone-service-box .mone-service-icon {
+    padding-right: 12px;
+  }
+}
+
+@media (min-width: 992px) {
+  .mone-service-box {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    align-items: center;
+  }
+  .mone-service-box .mone-service-order {
+    display: inline-flex;
+    width: 15%;
+  }
+  .mone-service-box .mone-service-title {
+    display: inline-flex;
+    width: 40%;
+    align-items: center;
+    padding-right: 24px;
+  }
+  .mone-service-box .mone-service-text {
+    display: inline-flex;
+    width: 45%;
+  }
+}
+
+/*------------------------------------------------
+  10. Clients
+-------------------------------------------------*/
+.mone-client-box .mone-client-img {
+  opacity: 0.6;
+  width: 100%;
+  -webkit-transition: ease-out 0.12s;
+  transition: ease-out 0.12s;
+}
+
+.mone-client-box .mone-client-link:hover .mone-client-img {
+  opacity: 1;
+}
+
+/*------------------------------------------------
+  11. Portfolio
+-------------------------------------------------*/
+.mone-portfolio-box .mone-portfolio-img {
+  position: relative;
+  overflow: hidden;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+  border-radius: 1em;
+}
+
+.mone-portfolio-box .mone-portfolio-img-link {
+  position: relative;
+  display: block;
+}
+
+.mone-portfolio-box .mone-portfolio-img-link:before {
+  content: '';
+  z-index: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  background-color: #ff82f3;
+  background-image: linear-gradient(45deg, #ff82f3 0%, #7b13ff 50%, #400d64 100%);
+  width: 100%;
+  height: 100%;
+  -webkit-transition: linear 0.1s;
+  transition: linear 0.1s;
+}
+
+.mone-portfolio-box .mone-portfolio-thumb {
+  -webkit-transform: scale(1);
+  transform: scale(1);
+  width: 100%;
+  aspect-ratio: 630 / 393;
+  object-fit: cover;
+  -webkit-transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.mone-portfolio-box .mone-portfolio-img:hover .mone-portfolio-img-link:before {
+  opacity: 0.1;
+}
+
+.mone-portfolio-box .mone-portfolio-img:hover .mone-portfolio-thumb {
+  -webkit-transform: scale(1.06);
+  transform: scale(1.06);
+}
+
+.mone-portfolio-box .mone-portfolio-caption {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+  text-decoration: none;
+  -webkit-transition: ease-out 0.2s;
+  transition: ease-out 0.2s;
+}
+
+.mone-portfolio-box .mone-portfolio-caption .mone-caption-arrow {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+  visibility: hidden;
+  opacity: 0;
+  -webkit-transition: linear 0.1s;
+  transition: linear 0.1s;
+}
+
+.mone-portfolio-box:hover .mone-portfolio-caption {
+  padding-left: 44px;
+}
+
+.mone-portfolio-box:hover .mone-portfolio-caption .mone-caption-arrow {
+  visibility: visible;
+  opacity: 1;
+}
+
+.mone-portfolio-slider.swiper,
+.mone-portfolio-slider.swiper-container {
+  overflow: visible;
+}
+
+.mone-swiper-portfolio-prev {
+  margin-right: 6px;
+}
+
+/*------------------------------------------------
+  12. Fancy Box (Awards & Single Info)
+-------------------------------------------------*/
+.mone-fancy-box {
+  z-index: 1;
+  position: relative;
+  overflow: hidden;
+  background: #181a1c;
+  padding: 30px;
+  border-radius: 0.5em;
+}
+
+.mone-fancy-box:before {
+  z-index: -1;
+  content: '';
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #ff82f3;
+  background-image: linear-gradient(45deg, #ff82f3 0%, #7b13ff 50%, #400d64 100%);
+  width: 100%;
+  height: 100%;
+  -webkit-transition: linear 0.1s;
+  transition: linear 0.1s;
+}
+
+.mone-fancy-box:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-color: #ff82f3;
+  background-image: linear-gradient(45deg, #ff82f3 0%, #7b13ff 50%, #400d64 100%);
+  width: 100%;
+  height: 2px;
+  -webkit-transition: linear 0.1s;
+  transition: linear 0.1s;
+}
+
+.mone-fancy-box:hover:before {
+  visibility: visible;
+  opacity: 0.1;
+}
+
+@media (max-width: 1199.98px) {
+  .mone-fancy-box {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .mone-fancy-box {
+    padding: 20px;
+  }
+}
+
+/*------------------------------------------------
+  13. Testimonial
+-------------------------------------------------*/
+.mone-testimonial-slider {
+  position: relative;
+}
+
+.mone-swiper-testimonial-pagination.swiper-pagination-progressbar,
+.mone-swiper-testimonial-pagination.swiper-pagination-horizontal {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  right: 0;
+  left: 330px;
+  z-index: 1;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.2);
+  width: auto;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.mone-swiper-testimonial-pagination.swiper-pagination-progressbar .swiper-pagination-progressbar-fill,
+.mone-swiper-testimonial-pagination.swiper-pagination-horizontal .swiper-pagination-progressbar-fill {
+  background-color: #ff82f3;
+  background-image: linear-gradient(45deg, #ff82f3 0%, #7b13ff 50%, #400d64 100%);
+}
+
+.mone-testimonial-box {
+  position: relative;
+}
+
+.mone-testimonial-box:before {
+  content: '\f10e';
+  z-index: -1;
+  opacity: 0.2;
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-family: "MoneFA6Solid";
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.mone-testimonial-box .mone-testimonial-avatar {
+  width: 280px;
+  height: 280px;
+}
+
+.mone-testimonial-box .mone-testimonial-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@media (min-width: 1200px) {
+  .mone-testimonial-slider {
+    padding-bottom: 2px;
+  }
+  .mone-testimonial-box {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    align-items: center;
+  }
+  .mone-testimonial-box .mone-testimonial-avatar {
+    display: inline-block;
+    min-width: 280px;
+    max-width: 280px;
+  }
+  .mone-testimonial-box .mone-testimonial-content {
+    display: inline-block;
+    width: auto;
+    padding-left: 50px;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .mone-testimonial-box {
+    text-align: center;
+  }
+  .mone-testimonial-box .mone-testimonial-avatar {
+    display: inline-block;
+    width: 200px;
+    height: 200px;
+    margin-bottom: 16px;
+  }
+  .mone-testimonial-slider {
+    padding-bottom: 22px;
+  }
+  .mone-swiper-testimonial-pagination.swiper-pagination-progressbar,
+  .mone-swiper-testimonial-pagination.swiper-pagination-horizontal {
+    left: 0;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .mone-testimonial-box:before {
+    font-size: 4rem;
+  }
+}
+
+/*------------------------------------------------
+  14. Blog
+-------------------------------------------------*/
+.mone-blog-post-box .mone-blog-post-img {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1em;
+}
+
+.mone-blog-post-box .mone-blog-post-img-link {
+  display: block;
+  position: relative;
+}
+
+.mone-blog-post-box .mone-blog-post-img-link:before {
+  content: '';
+  z-index: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  background-color: #ff82f3;
+  background-image: linear-gradient(45deg, #ff82f3 0%, #7b13ff 50%, #400d64 100%);
+  width: 100%;
+  height: 100%;
+  -webkit-transition: linear 0.1s;
+  transition: linear 0.1s;
+}
+
+.mone-blog-post-box .mone-blog-thumb {
+  -webkit-transform: scale(1);
+  transform: scale(1);
+  width: 100%;
+  aspect-ratio: 630 / 393;
+  object-fit: cover;
+  -webkit-transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.mone-blog-post-box .mone-blog-post-category {
+  z-index: 2;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  padding: 10px 20px;
+  border-radius: 2em;
+  color: #ffffff;
+  font-family: "Mone Outfit", "Outfit", sans-serif;
+  font-size: 0.9em;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mone-blog-post-box .mone-blog-category-link {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.mone-blog-post-box .mone-blog-category-text {
+  display: block;
+  position: relative;
+  color: transparent;
+}
+
+.mone-blog-post-box .mone-blog-category-text:before,
+.mone-blog-post-box .mone-blog-category-text:after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  color: #ffffff;
+  -webkit-transition: ease-out 0.14s;
+  transition: ease-out 0.14s;
+}
+
+.mone-blog-post-box .mone-blog-category-text:before {
+  top: 0;
+}
+
+.mone-blog-post-box .mone-blog-category-text:after {
+  visibility: hidden;
+  opacity: 0;
+  top: 100%;
+}
+
+.mone-blog-post-box .mone-blog-post-category:hover .mone-blog-category-text:before {
+  visibility: hidden;
+  opacity: 0;
+  top: -100%;
+}
+
+.mone-blog-post-box .mone-blog-post-category:hover .mone-blog-category-text:after {
+  visibility: visible;
+  opacity: 1;
+  top: 0;
+}
+
+.mone-blog-post-box .mone-blog-post-img:hover .mone-blog-post-img-link:before {
+  opacity: 0.1;
+}
+
+.mone-blog-post-box .mone-blog-post-img:hover .mone-blog-thumb {
+  -webkit-transform: scale(1.04);
+  transform: scale(1.04);
+}
+
+.mone-blog-post-box .mone-blog-caption {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+  text-decoration: none;
+  -webkit-transition: ease-out 0.2s;
+  transition: ease-out 0.2s;
+}
+
+.mone-blog-post-box .mone-blog-caption .mone-caption-arrow {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+  visibility: hidden;
+  opacity: 0;
+  -webkit-transition: linear 0.1s;
+  transition: linear 0.1s;
+}
+
+.mone-blog-post-box:hover .mone-blog-caption {
+  padding-left: 44px;
+}
+
+.mone-blog-post-box:hover .mone-blog-caption .mone-caption-arrow {
+  visibility: visible;
+  opacity: 1;
+}
+
+.mone-blog-slider.swiper,
+.mone-blog-slider.swiper-container {
+  overflow: visible;
+}
+
+.mone-swiper-blog-prev {
+  margin-right: 6px;
+}
+
+/*------------------------------------------------
+  15. Lightbox & Single Pages
+-------------------------------------------------*/
+.mone-lightbox-image-box,
+.mone-lightbox-media-box {
+  position: relative;
+  overflow: hidden;
+  display: block;
+}
+
+.mone-lightbox-image-box.mone-border-radius,
+.mone-lightbox-media-box.mone-border-radius {
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+}
+
+.mone-lightbox-image-box:after,
+.mone-lightbox-media-box:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  background-color: #ff82f3;
+  background-image: linear-gradient(45deg, #ff82f3 0%, #7b13ff 50%, #400d64 100%);
+  -webkit-transition: linear 0.1s;
+  transition: linear 0.1s;
+}
+
+.mone-lightbox-image-box .mone-lightbox-thumb,
+.mone-lightbox-media-box .mone-lightbox-thumb {
+  width: 100%;
+  -webkit-transform: scale(1);
+  transform: scale(1);
+  -webkit-transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.mone-lightbox-image-box .mone-lightbox-icon,
+.mone-lightbox-media-box .mone-lightbox-icon {
+  z-index: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 60px;
+  color: #ffffff;
+}
+
+.mone-lightbox-image-box:hover:after,
+.mone-lightbox-media-box:hover:after {
+  opacity: 0.1;
+}
+
+.mone-lightbox-image-box:hover .mone-lightbox-thumb,
+.mone-lightbox-media-box:hover .mone-lightbox-thumb {
+  -webkit-transform: scale(1.06);
+  transform: scale(1.06);
+}
+
+.mone-portfolio-body .mfp-bg {
+  background: #000000;
+}
+
+.mone-portfolio-body .mfp-container,
+.mone-portfolio-body .mfp-bg {
+  opacity: 0;
+  -webkit-transition: ease-out 0.16s;
+  transition: ease-out 0.16s;
+}
+
+.mone-portfolio-body .mfp-container {
+  -webkit-transform: scale(0.98);
+  transform: scale(0.98);
+  padding: 0 20px;
+}
+
+.mone-portfolio-body .mfp-ready .mfp-container {
+  -webkit-transform: scale(1);
+  transform: scale(1);
+  opacity: 1;
+}
+
+.mone-portfolio-body .mfp-ready.mfp-bg {
+  opacity: 0.97;
+}
+
+.mone-portfolio-body .mfp-removing .mfp-container,
+.mone-portfolio-body .mfp-removing.mfp-bg {
+  opacity: 0;
+}
+
+.mone-portfolio-body .mfp-removing .mfp-container {
+  -webkit-transform: scale(0.98);
+  transform: scale(0.98);
+}
+
+.mone-portfolio-body button.mfp-close {
+  display: block;
+  top: -5px;
+  opacity: 1;
+  width: auto;
+  height: auto;
+  line-height: normal;
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.7);
+  -webkit-transition: linear 0.1s;
+  transition: linear 0.1s;
+}
+
+.mone-portfolio-body button.mfp-close:hover {
+  top: -5px;
+  opacity: 1;
+  color: #ffffff;
+}
+
+.mone-portfolio-body .mfp-iframe-holder .mfp-close {
+  top: -45px;
+}
+
+.mone-portfolio-body .mfp-iframe-holder .mfp-close:hover {
+  top: -45px;
+}
+
+.mone-single-media-img {
+  width: 100%;
+  border-radius: 0.5em;
+}
+
+.mone-single-rich-content {
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.74;
+}
+
+/*------------------------------------------------
+  16. Maps & Contact Extras
+-------------------------------------------------*/
+.mone-gmap {
+  width: 100%;
+  overflow: hidden;
+  background: #181a1c;
+}
+
+.mone-gmap-sm {
+  height: 350px;
+}
+
+.mone-gmap-md {
+  height: 400px;
+}
+
+.mone-gmap-lg {
+  height: 450px;
+}
+
+@media (max-width: 991.98px) {
+  .mone-gmap-sm {
+    height: 300px;
+  }
+  .mone-gmap-md {
+    height: 350px;
+  }
+  .mone-gmap-lg {
+    height: 400px;
+  }
+}
+
+.mone-gmap-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  filter: grayscale(100%) invert(92%) contrast(88%);
+}
+
+.mone-contact-alert {
+  background: rgba(227, 34, 39, 0.15);
+  border: 1px solid rgba(227, 34, 39, 0.4);
+  color: #ffffff;
+  border-radius: 0.5em;
+  padding: 12px 18px;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.mone-contact-success-box {
+  background: #181a1c;
+  border-radius: 0.5em;
+  padding: 40px 30px;
+  text-align: center;
+}
+
+.mone-contact-file-label {
+  display: block;
+  background: #181a1c;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 0.5em;
+  padding: 15px 20px;
+  margin-bottom: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mone-contact-file-input {
+  display: block;
+  margin-top: 8px;
+  width: 100%;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.mone-turnstile-wrap {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 1rem;
+}
+
+/*------------------------------------------------
+  17. Contact Action Result & Footer
+-------------------------------------------------*/
+.mone-footer {
+  text-align: center;
+}
+
+.mone-action-result-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: #000000;
+}
+
+.mone-action-result-card {
+  max-width: 500px;
+  width: 100%;
+  background: #181a1c;
+  border-radius: 0.5em;
+  padding: 36px 30px;
+  text-align: center;
+}
+
+.mone-action-result-title {
+  color: #32CD32;
+  margin-bottom: 12px;
+  font-family: "Mone Outfit", "Outfit", sans-serif;
+}
+
+.mone-action-result-title-error {
+  color: #E32227;
+}
+
+.mone-action-result-text {
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 18px;
+}
+
+.mone-portfolio-module-cta {
+  margin-left: 12px;
+}

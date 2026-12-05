@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Runs on install/upgrade. Only fills values that are still empty, never overwrites your edits. -->
+    <function model="portfolio.module" name="_amul_load_benefits"/>
+    <function model="portfolio.profile" name="_amul_fill_defaults"/>
+</odoo>

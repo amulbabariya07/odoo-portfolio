@@ -1,0 +1,335 @@
+/*------------------------------------------------
+ * Mone Portfolio Recent Works Pinned Scroll Showcase (Imageless UI Cards)
+ * Matches Amul Babariya reference design (.works / .stage / .proj / .shot / .ui / .ver / .cap)
+ * with strict .mone-* / #mone-* selector scoping and dark #000000 backdrop.
+ *------------------------------------------------*/
+
+.mone-works {
+  position: relative;
+  background: #000000;
+  height: calc(var(--mone-works-count, 4) * 100vh);
+}
+
+.mone-works.mone-works-single {
+  height: auto;
+}
+
+.mone-works-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 88px clamp(20px, 5vw, 64px) 28px;
+  overflow: hidden;
+}
+
+.mone-works.mone-works-single .mone-works-stage {
+  position: relative;
+  height: auto;
+  min-height: 76vh;
+}
+
+.mone-works-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.mone-works-title {
+  font-family: "Mone Outfit", "Outfit", sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.mone-works-top-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.mone-works-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mone-works-controls .mone-portfolio-module-cta {
+  margin-left: 4px;
+}
+
+.mone-works-count {
+  font-family: "Mone Outfit", "Outfit", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.58);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mone-works-cur {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.mone-works-bar {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  max-width: 1280px;
+  width: 100%;
+  margin: 18px auto 0;
+  overflow: hidden;
+}
+
+.mone-works-bar-fill {
+  display: block;
+  height: 100%;
+  width: var(--mone-works-progress, 0%);
+  background: linear-gradient(90deg, #8b3dff, #c08bff);
+  transition: width 0.08s linear;
+}
+
+.mone-works-slides {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.mone-works.mone-works-single .mone-works-slides {
+  min-height: 520px;
+}
+
+.mone-work-proj {
+  position: absolute;
+  inset: 24px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  will-change: transform, opacity;
+  transform: translate3d(var(--mone-slide-x, 0%), 0, 0) scale(var(--mone-slide-scale, 1));
+  opacity: var(--mone-slide-opacity, 1);
+}
+
+.mone-work-proj.mone-work-inactive {
+  pointer-events: none;
+}
+
+.mone-portfolio-body:not(.editor_enable) .mone-works:not(.mone-works-static) .mone-work-proj:not(:first-child) {
+  opacity: var(--mone-slide-opacity, 0);
+  transform: translate3d(var(--mone-slide-x, 115%), 0, 0) scale(var(--mone-slide-scale, 0.82));
+}
+
+.mone-work-shot {
+  flex: 1;
+  min-height: 0;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: clamp(24px, 5vw, 72px);
+  box-shadow: 0 40px 80px -40px rgba(139, 61, 255, 0.5);
+  text-decoration: none;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease;
+}
+
+.mone-work-shot:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 48px 92px -36px rgba(139, 61, 255, 0.65);
+}
+
+.mone-work-shot:before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff6b6b;
+  box-shadow: 16px 0 #ffd166, 32px 0 #3ddc97;
+}
+
+.mone-shot-theme-1 {
+  background: linear-gradient(135deg, #fde4ee, #e5d6ff);
+}
+
+.mone-shot-theme-2 {
+  background: linear-gradient(135deg, #e5d6ff, #fbe3ef);
+}
+
+.mone-shot-theme-3 {
+  background: linear-gradient(135deg, #dbe8ff, #efe0ff);
+}
+
+.mone-shot-theme-4 {
+  background: linear-gradient(135deg, #ffe9d6, #f3dcff);
+}
+
+.mone-work-shot-heading {
+  font-family: "Mone Outfit", "Outfit", sans-serif;
+  font-weight: 700;
+  font-size: clamp(34px, 6vw, 96px);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  margin: 0;
+  color: #1d1230;
+  max-width: 9ch;
+  position: relative;
+  z-index: 2;
+}
+
+.mone-work-ver {
+  position: absolute;
+  left: clamp(24px, 5vw, 72px);
+  bottom: 28px;
+  background: #1d1230;
+  color: #ffffff;
+  border-radius: 99px;
+  padding: 8px 16px;
+  font-family: "Mone Open Sans", "Open Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 2;
+}
+
+.mone-work-ui {
+  position: absolute;
+  right: 6%;
+  top: 50%;
+  width: min(46%, 520px);
+  aspect-ratio: 4 / 3;
+  transform: translateY(-50%) rotate(-3deg);
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 30px 60px -20px rgba(60, 20, 120, 0.45);
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  align-content: start;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mone-work-shot:hover .mone-work-ui {
+  transform: translateY(-52%) rotate(-1.5deg) scale(1.02);
+}
+
+.mone-work-ui-tile {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e9dcff, #ffd9ec);
+}
+
+.mone-work-ui-tile:nth-child(3n) {
+  background: linear-gradient(135deg, #d6e4ff, #e9dcff);
+}
+
+.mone-work-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mone-work-cap-title {
+  font-family: "Mone Outfit", "Outfit", sans-serif;
+  font-weight: 700;
+  font-size: clamp(20px, 2.4vw, 30px);
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.mone-work-cap-title:hover,
+.mone-work-cap-title:focus {
+  color: #c08bff;
+}
+
+.mone-work-cap-meta {
+  font-family: "Mone Open Sans", "Open Sans", sans-serif;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+@media (max-width: 767.98px) {
+  .mone-works-stage {
+    padding: 82px 18px 20px;
+  }
+  .mone-work-ui {
+    display: none;
+  }
+  .mone-work-shot-heading {
+    max-width: none;
+  }
+  .mone-work-ver {
+    bottom: 20px;
+  }
+}
+
+/* Reduced motion & Odoo Website Editor stacked fallback */
+.mone-portfolio-body.editor_enable .mone-works,
+.mone-works.mone-works-static {
+  height: auto;
+}
+
+.mone-portfolio-body.editor_enable .mone-works-stage,
+.mone-works.mone-works-static .mone-works-stage {
+  position: relative;
+  height: auto;
+}
+
+.mone-portfolio-body.editor_enable .mone-works-slides,
+.mone-works.mone-works-static .mone-works-slides {
+  flex: none;
+}
+
+.mone-portfolio-body.editor_enable .mone-work-proj,
+.mone-works.mone-works-static .mone-work-proj {
+  position: relative;
+  inset: auto;
+  height: 70vh;
+  margin-top: 24px;
+  margin-bottom: 16px;
+  transform: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mone-works {
+    height: auto;
+  }
+  .mone-works-stage {
+    position: relative;
+    height: auto;
+  }
+  .mone-works-slides {
+    flex: none;
+  }
+  .mone-work-proj {
+    position: relative;
+    inset: auto;
+    height: 70vh;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    transform: none;
+    opacity: 1;
+  }
+}

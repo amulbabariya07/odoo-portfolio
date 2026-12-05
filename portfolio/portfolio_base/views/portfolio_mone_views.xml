@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Services -->
+    <record id="portfolio_service_view_list" model="ir.ui.view">
+        <field name="name">portfolio.service.view.list</field>
+        <field name="model">portfolio.service</field>
+        <field name="arch" type="xml">
+            <list string="Services">
+                <field name="sequence" widget="handle"/>
+                <field name="profile_id"/>
+                <field name="order_label"/>
+                <field name="icon_class"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="portfolio_service_view_form" model="ir.ui.view">
+        <field name="name">portfolio.service.view.form</field>
+        <field name="model">portfolio.service</field>
+        <field name="arch" type="xml">
+            <form string="Service">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="profile_id"/>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="order_label" placeholder="01/"/>
+                            <field name="icon_class" placeholder="bi bi-brush"/>
+                        </group>
+                    </group>
+                    <separator string="Description"/>
+                    <field name="description"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="portfolio_service_action" model="ir.actions.act_window">
+        <field name="name">Services</field>
+        <field name="res_model">portfolio.service</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Client Logos -->
+    <record id="portfolio_client_logo_view_list" model="ir.ui.view">
+        <field name="name">portfolio.client.logo.view.list</field>
+        <field name="model">portfolio.client.logo</field>
+        <field name="arch" type="xml">
+            <list string="Client Logos">
+                <field name="sequence" widget="handle"/>
+                <field name="profile_id"/>
+                <field name="name"/>
+                <field name="logo" widget="image" options="{'size': [64, 32]}"/>
+                <field name="url"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="portfolio_client_logo_view_form" model="ir.ui.view">
+        <field name="name">portfolio.client.logo.view.form</field>
+        <field name="model">portfolio.client.logo</field>
+        <field name="arch" type="xml">
+            <form string="Client Logo">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="profile_id"/>
+                            <field name="name"/>
+                            <field name="url" widget="url"/>
+                        </group>
+                        <group>
+                            <field name="logo" widget="image" options="{'size': [200, 80]}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="portfolio_client_logo_action" model="ir.actions.act_window">
+        <field name="name">Client Logos</field>
+        <field name="res_model">portfolio.client.logo</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Projects -->
+    <record id="portfolio_project_view_list" model="ir.ui.view">
+        <field name="name">portfolio.project.view.list</field>
+        <field name="model">portfolio.project</field>
+        <field name="arch" type="xml">
+            <list string="Portfolio Projects">
+                <field name="sequence" widget="handle"/>
+                <field name="profile_id"/>
+                <field name="name"/>
+                <field name="categories"/>
+                <field name="client_name"/>
+                <field name="duration"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="portfolio_project_view_form" model="ir.ui.view">
+        <field name="name">portfolio.project.view.form</field>
+        <field name="model">portfolio.project</field>
+        <field name="arch" type="xml">
+            <form string="Portfolio Project">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="profile_id"/>
+                            <field name="name"/>
+                            <field name="categories"/>
+                            <field name="services_summary"/>
+                            <field name="client_name"/>
+                            <field name="project_url" widget="url"/>
+                            <field name="duration"/>
+                        </group>
+                        <group>
+                            <field name="image" widget="image" options="{'size': [180, 112]}"/>
+                            <field name="wide_image" widget="image" options="{'size': [180, 100]}"/>
+                            <field name="gallery_image" widget="image" options="{'size': [180, 112]}"/>
+                            <field name="video_image" widget="image" options="{'size': [180, 112]}"/>
+                            <field name="video_url" widget="url"/>
+                        </group>
+                    </group>
+                    <separator string="Short Description"/>
+                    <field name="short_description"/>
+                    <separator string="Detailed Description"/>
+                    <field name="description" widget="html"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="portfolio_project_action" model="ir.actions.act_window">
+        <field name="name">Projects</field>
+        <field name="res_model">portfolio.project</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Awards -->
+    <record id="portfolio_award_view_list" model="ir.ui.view">
+        <field name="name">portfolio.award.view.list</field>
+        <field name="model">portfolio.award</field>
+        <field name="arch" type="xml">
+            <list string="Awards">
+                <field name="sequence" widget="handle"/>
+                <field name="profile_id"/>
+                <field name="name"/>
+                <field name="year"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="portfolio_award_view_form" model="ir.ui.view">
+        <field name="name">portfolio.award.view.form</field>
+        <field name="model">portfolio.award</field>
+        <field name="arch" type="xml">
+            <form string="Award">
+                <sheet>
+                    <group>
+                        <field name="profile_id"/>
+                        <field name="name"/>
+                        <field name="year"/>
+                    </group>
+                    <separator string="Description"/>
+                    <field name="description"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="portfolio_award_action" model="ir.actions.act_window">
+        <field name="name">Awards</field>
+        <field name="res_model">portfolio.award</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Testimonials -->
+    <record id="portfolio_testimonial_view_list" model="ir.ui.view">
+        <field name="name">portfolio.testimonial.view.list</field>
+        <field name="model">portfolio.testimonial</field>
+        <field name="arch" type="xml">
+            <list string="Testimonials">
+                <field name="sequence" widget="handle"/>
+                <field name="profile_id"/>
+                <field name="name"/>
+                <field name="role"/>
+                <field name="avatar" widget="image" options="{'size': [40, 40]}"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="portfolio_testimonial_view_form" model="ir.ui.view">
+        <field name="name">portfolio.testimonial.view.form</field>
+        <field name="model">portfolio.testimonial</field>
+        <field name="arch" type="xml">
+            <form string="Testimonial">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="profile_id"/>
+                            <field name="name"/>
+                            <field name="role"/>
+                        </group>
+                        <group>
+                            <field name="avatar" widget="image" options="{'size': [128, 128]}"/>
+                        </group>
+                    </group>
+                    <separator string="Quote"/>
+                    <field name="quote"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="portfolio_testimonial_action" model="ir.actions.act_window">
+        <field name="name">Testimonials</field>
+        <field name="res_model">portfolio.testimonial</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Blog Posts -->
+    <record id="portfolio_blog_post_view_list" model="ir.ui.view">
+        <field name="name">portfolio.blog.post.view.list</field>
+        <field name="model">portfolio.blog.post</field>
+        <field name="arch" type="xml">
+            <list string="Blog Posts">
+                <field name="sequence" widget="handle"/>
+                <field name="profile_id"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="author_name"/>
+                <field name="published_label"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="portfolio_blog_post_view_form" model="ir.ui.view">
+        <field name="name">portfolio.blog.post.view.form</field>
+        <field name="model">portfolio.blog.post</field>
+        <field name="arch" type="xml">
+            <form string="Blog Post">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="profile_id"/>
+                            <field name="name"/>
+                            <field name="category"/>
+                            <field name="author_name"/>
+                            <field name="published_label"/>
+                            <field name="tags"/>
+                        </group>
+                        <group>
+                            <field name="image" widget="image" options="{'size': [180, 112]}"/>
+                            <field name="wide_image" widget="image" options="{'size': [180, 100]}"/>
+                            <field name="gallery_image" widget="image" options="{'size': [180, 112]}"/>
+                            <field name="video_image" widget="image" options="{'size': [180, 112]}"/>
+                            <field name="video_url" widget="url"/>
+                        </group>
+                    </group>
+                    <separator string="Summary"/>
+                    <field name="short_description"/>
+                    <separator string="Article Content"/>
+                    <field name="content" widget="html"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="portfolio_blog_post_action" model="ir.actions.act_window">
+        <field name="name">Blog Posts</field>
+        <field name="res_model">portfolio.blog.post</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem id="menu_portfolio_service" name="Services" parent="menu_portfolio_root" action="portfolio_service_action" sequence="60"/>
+    <menuitem id="menu_portfolio_client_logo" name="Client Logos" parent="menu_portfolio_root" action="portfolio_client_logo_action" sequence="65"/>
+    <menuitem id="menu_portfolio_project" name="Projects" parent="menu_portfolio_root" action="portfolio_project_action" sequence="70"/>
+    <menuitem id="menu_portfolio_award" name="Awards" parent="menu_portfolio_root" action="portfolio_award_action" sequence="75"/>
+    <menuitem id="menu_portfolio_testimonial" name="Testimonials" parent="menu_portfolio_root" action="portfolio_testimonial_action" sequence="80"/>
+    <menuitem id="menu_portfolio_blog_post" name="Blog Posts" parent="menu_portfolio_root" action="portfolio_blog_post_action" sequence="85"/>
+</odoo>

@@ -1,12 +1,13 @@
-html, body {
+html:has(.portfolio-container),
+body:has(.portfolio-container) {
     overflow-x: hidden;
 }
-body {
+body:has(.portfolio-container) {
     font-family: 'Outfit', sans-serif;
     background-color: #f8fafc; /* Match canvas background */
     color: #334155; /* Slate 700 for good readability */
 }
-#wrapwrap {
+body:has(.portfolio-container) #wrapwrap {
     background-color: transparent !important;
 }
 

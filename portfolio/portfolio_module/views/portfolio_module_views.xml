@@ -72,6 +72,8 @@
                     </group>
                     <group>
                         <field name="short_description"/>
+                        <field name="client_benefit" placeholder="One friendly line for clients, e.g. Cashiers pick a category from one quick popup."/>
+                        <field name="odoo_apps_url" widget="url" placeholder="https://apps.odoo.com/apps/modules/19.0/..."/>
                     </group>
                     <notebook>
                         <page string="Long Description">

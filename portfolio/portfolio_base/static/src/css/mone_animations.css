@@ -1,0 +1,835 @@
+/*------------------------------------------------
+ * Mone Portfolio 2D Entrance, Scroll & Interactive Animations
+ * All selectors strictly scoped with .mone-* or #mone-* to avoid global conflicts.
+ *------------------------------------------------*/
+
+/*------------------------------------------------
+  1. Keyframes (Prefixed mone-*)
+-------------------------------------------------*/
+@-webkit-keyframes mone-aura-drift {
+  0%, 100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(calc(-50% + 18px), -14px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes mone-aura-drift {
+  0%, 100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(calc(-50% + 18px), -14px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes mone-hero-word-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0) scale(0.95);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes mone-hero-word-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0) scale(0.95);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@-webkit-keyframes mone-hero-line-draw {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0);
+  }
+  100% {
+    opacity: 0.55;
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+
+@keyframes mone-hero-line-draw {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0);
+  }
+  100% {
+    opacity: 0.55;
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+
+@-webkit-keyframes mone-header-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mone-header-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@-webkit-keyframes mone-avatar-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.84) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes mone-avatar-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.84) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@-webkit-keyframes mone-avatar-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes mone-avatar-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@-webkit-keyframes mone-orbit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mone-orbit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@-webkit-keyframes mone-halo-breathe {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes mone-halo-breathe {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+@-webkit-keyframes mone-slide-in-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(-30px, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mone-slide-in-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(-30px, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@-webkit-keyframes mone-slide-in-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(30px, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mone-slide-in-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(30px, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@-webkit-keyframes mone-pop-spring {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.65);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes mone-pop-spring {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.65);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@-webkit-keyframes mone-stat-finish {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes mone-stat-finish {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@-webkit-keyframes mone-dot-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 130, 243, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(255, 130, 243, 0);
+  }
+}
+
+@keyframes mone-dot-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 130, 243, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(255, 130, 243, 0);
+  }
+}
+
+/*------------------------------------------------
+  2. Hero Backdrop Aura & Kinetic Divider
+-------------------------------------------------*/
+.mone-hero-section.mone-anim-hero-section {
+  position: relative;
+  overflow: visible;
+}
+
+.mone-hero-section.mone-anim-hero-section:before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(680px, 90vw);
+  height: 220px;
+  transform: translate3d(-50%, -45%, 0);
+  background: radial-gradient(ellipse at center, rgba(123, 19, 255, 0.16) 0%, rgba(255, 130, 243, 0.08) 38%, transparent 72%);
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+}
+
+.mone-hero-section.mone-anim-hero-section:after {
+  content: '';
+  position: absolute;
+  bottom: 42px;
+  left: 50%;
+  width: 180px;
+  height: 1px;
+  transform: translateX(-50%) scaleX(0);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 130, 243, 0.75) 50%, transparent 100%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.mone-hero-section.mone-anim-hero-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.mone-portfolio-body.mone-loaded .mone-hero-section.mone-anim-hero-section:before {
+  -webkit-animation: mone-aura-drift 8s ease-in-out 0.1s infinite;
+  animation: mone-aura-drift 8s ease-in-out 0.1s infinite;
+}
+
+.mone-portfolio-body.mone-loaded .mone-hero-section.mone-anim-hero-section:after {
+  -webkit-animation: mone-hero-line-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+  animation: mone-hero-line-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+}
+
+@media (max-width: 991.98px) {
+  .mone-hero-section.mone-anim-hero-section:after {
+    bottom: 24px;
+  }
+}
+
+/*------------------------------------------------
+  3. Header & Hero Name 2D Reveal + Interactive Parallax
+-------------------------------------------------*/
+.mone-portfolio-body:not(.mone-loaded):not(.editor_enable) #mone-header {
+  opacity: 0;
+}
+
+.mone-portfolio-body.mone-loaded #mone-header {
+  -webkit-animation: mone-header-drop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  animation: mone-header-drop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.mone-anim-hero-parallax {
+  transform: translate3d(var(--mone-hero-px, 0px), var(--mone-hero-py, 0px), 0);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.mone-hero-word-wrap {
+  display: inline-block;
+  padding: 0.04em 0.02em;
+}
+
+.mone-hero-word {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease, -webkit-text-stroke-color 0.35s ease;
+  will-change: transform, opacity;
+}
+
+.mone-hero-word:hover {
+  transform: translate3d(0, -6px, 0) scale(1.02);
+  -webkit-text-stroke-color: #ff82f3;
+  filter: drop-shadow(0 0 18px rgba(123, 19, 255, 0.45));
+}
+
+.mone-portfolio-body:not(.mone-loaded):not(.editor_enable) .mone-hero-word {
+  opacity: 0;
+  transform: translate3d(0, 42px, 0) scale(0.95);
+}
+
+.mone-portfolio-body.mone-loaded .mone-hero-word-wrap:nth-child(1) .mone-hero-word {
+  -webkit-animation: mone-hero-word-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  animation: mone-hero-word-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.mone-portfolio-body.mone-loaded .mone-hero-word-wrap:nth-child(2) .mone-hero-word {
+  -webkit-animation: mone-hero-word-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+  animation: mone-hero-word-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.mone-portfolio-body.mone-loaded .mone-hero-word-wrap:nth-child(3) .mone-hero-word {
+  -webkit-animation: mone-hero-word-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+  animation: mone-hero-word-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+.mone-portfolio-body.mone-loaded .mone-hero-word-wrap:nth-child(n+4) .mone-hero-word {
+  -webkit-animation: mone-hero-word-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.46s both;
+  animation: mone-hero-word-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.46s both;
+}
+
+/*------------------------------------------------
+  4. Center Hero Avatar 2D Orbital Rings, Float & Entrance
+-------------------------------------------------*/
+.mone-hero-avatar.mone-anim-hero-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.mone-hero-avatar-float {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transform: translate3d(var(--mone-avatar-px, 0px), var(--mone-avatar-py, 0px), 0);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mone-hero-avatar-motion {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.mone-portfolio-body.mone-loaded .mone-hero-avatar-motion {
+  -webkit-animation: mone-avatar-float 5.5s ease-in-out 1.1s infinite;
+  animation: mone-avatar-float 5.5s ease-in-out 1.1s infinite;
+}
+
+.mone-hero-avatar.mone-anim-hero-avatar .mone-hero-avatar-img {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.mone-hero-avatar.mone-anim-hero-avatar:hover .mone-hero-avatar-img {
+  transform: scale(1.03);
+  box-shadow: 0 18px 44px rgba(123, 19, 255, 0.28);
+}
+
+.mone-hero-avatar.mone-anim-hero-avatar:before {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  padding: 2px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 130, 243, 0.9) 0deg,
+    rgba(123, 19, 255, 0.8) 70deg,
+    rgba(255, 255, 255, 0.14) 150deg,
+    rgba(255, 255, 255, 0.03) 260deg,
+    rgba(255, 130, 243, 0.9) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  z-index: 3;
+  pointer-events: none;
+  -webkit-animation: mone-orbit-spin 10s linear infinite;
+  animation: mone-orbit-spin 10s linear infinite;
+}
+
+.mone-hero-avatar.mone-anim-hero-avatar:after {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(123, 19, 255, 0.25) 0%, rgba(255, 130, 243, 0.12) 45%, transparent 72%);
+  z-index: 1;
+  pointer-events: none;
+  -webkit-animation: mone-halo-breathe 4.5s ease-in-out infinite;
+  animation: mone-halo-breathe 4.5s ease-in-out infinite;
+}
+
+.mone-hero-avatar-orbit {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  z-index: 1;
+  pointer-events: none;
+  -webkit-animation: mone-orbit-spin 22s linear infinite reverse;
+  animation: mone-orbit-spin 22s linear infinite reverse;
+}
+
+.mone-hero-avatar-orbit:before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #ff82f3;
+  box-shadow: 0 0 10px rgba(255, 130, 243, 0.9), 0 0 18px rgba(123, 19, 255, 0.75);
+}
+
+.mone-portfolio-body:not(.mone-loaded):not(.editor_enable) .mone-hero-avatar.mone-anim-hero-avatar {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.84) rotate(-3deg);
+}
+
+.mone-portfolio-body.mone-loaded .mone-hero-avatar.mone-anim-hero-avatar {
+  -webkit-animation: mone-avatar-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  animation: mone-avatar-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+@media (max-width: 767.98px) {
+  .mone-hero-avatar.mone-anim-hero-avatar:before {
+    inset: -7px;
+  }
+  .mone-hero-avatar-orbit {
+    inset: -14px;
+  }
+}
+
+/*------------------------------------------------
+  5. About Left (Biography, Skills, Connect) & Right Stats 2D Animations
+-------------------------------------------------*/
+.mone-portfolio-body:not(.mone-loaded):not(.editor_enable) .mone-anim-hero-left {
+  opacity: 0;
+  transform: translate3d(-30px, 10px, 0);
+}
+
+.mone-portfolio-body:not(.mone-loaded):not(.editor_enable) .mone-anim-hero-right {
+  opacity: 0;
+  transform: translate3d(30px, 10px, 0);
+}
+
+.mone-portfolio-body.mone-loaded .mone-anim-hero-left.mone-anim-delay-1 {
+  -webkit-animation: mone-slide-in-left 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+  animation: mone-slide-in-left 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.mone-portfolio-body.mone-loaded .mone-anim-hero-left.mone-anim-delay-2 {
+  -webkit-animation: mone-slide-in-left 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+  animation: mone-slide-in-left 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+.mone-portfolio-body.mone-loaded .mone-anim-hero-left.mone-anim-delay-3 {
+  -webkit-animation: mone-slide-in-left 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
+  animation: mone-slide-in-left 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
+}
+
+.mone-portfolio-body.mone-loaded .mone-anim-hero-right.mone-anim-delay-1 {
+  -webkit-animation: mone-slide-in-right 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+  animation: mone-slide-in-right 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+}
+
+.mone-portfolio-body.mone-loaded .mone-anim-hero-right.mone-anim-delay-2 {
+  -webkit-animation: mone-slide-in-right 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+  animation: mone-slide-in-right 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+}
+
+.mone-portfolio-body.mone-loaded .mone-anim-hero-right.mone-anim-delay-3 {
+  -webkit-animation: mone-slide-in-right 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.50s both;
+  animation: mone-slide-in-right 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.50s both;
+}
+
+.mone-anim-heading-bar {
+  position: relative;
+  display: block;
+  width: fit-content;
+  padding-bottom: 6px;
+}
+
+.mone-anim-heading-bar:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 24px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #ff82f3 0%, #7b13ff 100%);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mone-anim-hero-left:hover .mone-anim-heading-bar:after,
+.mone-stat-box:hover .mone-anim-heading-bar:after {
+  width: 100%;
+}
+
+.mone-anim-hero-right .mone-anim-heading-bar {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 1.2px;
+  transition: color 0.3s ease;
+}
+
+.mone-stat-box:hover .mone-anim-heading-bar {
+  color: #ffffff;
+}
+
+.mone-anim-hero-right .mone-anim-heading-bar:after {
+  left: auto;
+  right: 0;
+}
+
+@media (max-width: 991.98px) {
+  .mone-anim-hero-right .mone-anim-heading-bar {
+    margin-left: 0;
+  }
+  .mone-anim-hero-right .mone-anim-heading-bar:after {
+    left: 0;
+    right: auto;
+  }
+}
+
+.mone-anim-skills-list .mone-list-inline-dot-item {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.mone-anim-skills-list .mone-list-inline-dot-item:hover {
+  color: #ffffff;
+  transform: translate3d(0, -2px, 0);
+}
+
+.mone-anim-skills-list .mone-list-inline-dot-item:hover:after {
+  background: #ff82f3;
+}
+
+.mone-portfolio-body.mone-loaded .mone-anim-connect-list .mone-list-inline-item:nth-child(1) {
+  -webkit-animation: mone-pop-spring 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.54s both;
+  animation: mone-pop-spring 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.54s both;
+}
+
+.mone-portfolio-body.mone-loaded .mone-anim-connect-list .mone-list-inline-item:nth-child(2) {
+  -webkit-animation: mone-pop-spring 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.62s both;
+  animation: mone-pop-spring 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.62s both;
+}
+
+.mone-portfolio-body.mone-loaded .mone-anim-connect-list .mone-list-inline-item:nth-child(3) {
+  -webkit-animation: mone-pop-spring 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.70s both;
+  animation: mone-pop-spring 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.70s both;
+}
+
+.mone-portfolio-body.mone-loaded .mone-anim-connect-list .mone-list-inline-item:nth-child(n+4) {
+  -webkit-animation: mone-pop-spring 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.78s both;
+  animation: mone-pop-spring 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.78s both;
+}
+
+.mone-anim-connect-list .mone-btn-circle {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.mone-anim-connect-list .mone-btn-circle:hover {
+  transform: translate3d(0, -3px, 0) scale(1.08);
+  box-shadow: 0 8px 22px rgba(123, 19, 255, 0.35);
+}
+
+.mone-stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mone-stat-box:hover {
+  transform: translate3d(-6px, 0, 0);
+}
+
+.mone-anim-counter {
+  font-variant-numeric: tabular-nums;
+  display: block;
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.mone-stat-box:hover .mone-anim-counter {
+  color: #ffffff;
+  transform: scale(1.03);
+  text-shadow: 0 0 24px rgba(255, 130, 243, 0.35);
+}
+
+.mone-anim-counter.mone-count-done {
+  -webkit-animation: mone-stat-finish 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: mone-stat-finish 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 991.98px) {
+  .mone-stat-box {
+    align-items: flex-start;
+  }
+  .mone-stat-box:hover {
+    transform: translate3d(0, -3px, 0);
+  }
+  .mone-anim-counter {
+    transform-origin: left center;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .mone-anim-hero-right .mone-anim-heading-bar {
+    max-width: 100%;
+    font-size: 0.78em;
+    letter-spacing: 0.6px;
+  }
+}
+
+/*------------------------------------------------
+  6. Below-the-Fold 2D Scroll Reveal & Card Interactions
+-------------------------------------------------*/
+.mone-portfolio-root.mone-anim-js .mone-anim-reveal {
+  opacity: 0;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.mone-portfolio-root.mone-anim-js .mone-anim-reveal.mone-anim-reveal-up {
+  transform: translate3d(0, 34px, 0) scale(0.985);
+}
+
+.mone-portfolio-root.mone-anim-js .mone-anim-reveal.mone-anim-reveal-left {
+  transform: translate3d(-32px, 0, 0);
+}
+
+.mone-portfolio-root.mone-anim-js .mone-anim-reveal.mone-anim-reveal-right {
+  transform: translate3d(32px, 0, 0);
+}
+
+.mone-portfolio-root.mone-anim-js .mone-anim-reveal.mone-anim-reveal-scale {
+  transform: translate3d(0, 22px, 0) scale(0.93);
+}
+
+.mone-portfolio-root.mone-anim-js .mone-anim-reveal.mone-in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.mone-portfolio-root.mone-anim-js .mone-anim-reveal.mone-anim-stagger-1 {
+  transition-delay: 0.08s;
+}
+
+.mone-portfolio-root.mone-anim-js .mone-anim-reveal.mone-anim-stagger-2 {
+  transition-delay: 0.16s;
+}
+
+.mone-portfolio-root.mone-anim-js .mone-anim-reveal.mone-anim-stagger-3 {
+  transition-delay: 0.24s;
+}
+
+.mone-portfolio-root.mone-anim-js .mone-anim-reveal.mone-anim-stagger-4 {
+  transition-delay: 0.32s;
+}
+
+.mone-portfolio-root.mone-anim-js .mone-anim-reveal.mone-anim-stagger-5 {
+  transition-delay: 0.40s;
+}
+
+.mone-portfolio-root.mone-anim-js .mone-anim-reveal.mone-anim-stagger-6 {
+  transition-delay: 0.48s;
+}
+
+.mone-portfolio-root.mone-anim-js .mone-anim-reveal.mone-in-view .mone-title-heading:before {
+  -webkit-animation: mone-dot-pulse 2.4s ease-in-out infinite;
+  animation: mone-dot-pulse 2.4s ease-in-out infinite;
+}
+
+.mone-service-box {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mone-service-box:hover {
+  transform: translate3d(6px, 0, 0);
+}
+
+.mone-service-box .mone-service-icon {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+}
+
+.mone-service-box:hover .mone-service-icon {
+  transform: scale(1.15) rotate(-5deg);
+  color: #ff82f3;
+}
+
+.mone-fancy-box {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+}
+
+.mone-fancy-box:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: 0 14px 36px rgba(123, 19, 255, 0.16);
+}
+
+/*------------------------------------------------
+  7. Odoo Website Editor & Reduced Motion Fallbacks
+-------------------------------------------------*/
+.mone-portfolio-body.editor_enable #mone-header,
+.mone-portfolio-body.editor_enable .mone-hero-word,
+.mone-portfolio-body.editor_enable .mone-hero-avatar.mone-anim-hero-avatar,
+.mone-portfolio-body.editor_enable .mone-anim-hero-left,
+.mone-portfolio-body.editor_enable .mone-anim-hero-right,
+.mone-portfolio-body.editor_enable .mone-anim-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+  filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mone-portfolio-body #mone-header,
+  .mone-portfolio-body .mone-hero-word,
+  .mone-portfolio-body .mone-hero-avatar.mone-anim-hero-avatar,
+  .mone-portfolio-body .mone-hero-avatar-motion,
+  .mone-portfolio-body .mone-hero-avatar.mone-anim-hero-avatar:before,
+  .mone-portfolio-body .mone-hero-avatar.mone-anim-hero-avatar:after,
+  .mone-portfolio-body .mone-hero-avatar-orbit,
+  .mone-portfolio-body .mone-hero-section.mone-anim-hero-section:before,
+  .mone-portfolio-body .mone-hero-section.mone-anim-hero-section:after,
+  .mone-portfolio-body .mone-anim-hero-left,
+  .mone-portfolio-body .mone-anim-hero-right,
+  .mone-portfolio-body .mone-anim-connect-list .mone-list-inline-item,
+  .mone-portfolio-body .mone-anim-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+  }
+}

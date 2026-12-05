@@ -1,0 +1,617 @@
+/*------------------------------------------------
+ * Mone Portfolio Hero V2 Styles (Dark #000000 + Purple/Magenta Gradient Accent)
+ * Split Editorial Hero, Status Pill, Dual CTAs, Connect Row, Horizontal Stats,
+ * 2D Floating Tech Pills & Cards around Avatar, and Infinite Skills Marquee.
+ * Every rule strictly uses .mone-* / #mone-* classes & IDs.
+ *------------------------------------------------*/
+
+/*------------------------------------------------
+  1. Keyframes
+-------------------------------------------------*/
+@-webkit-keyframes mone-status-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes mone-status-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+}
+
+@-webkit-keyframes mone-chip-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes mone-chip-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@-webkit-keyframes mone-chip-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+@keyframes mone-chip-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+@-webkit-keyframes mone-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes mone-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/*------------------------------------------------
+  2. Hero V2 Container & Ambient Glow
+-------------------------------------------------*/
+.mone-hero-v2 {
+  position: relative;
+  padding-top: 96px;
+  padding-bottom: 0;
+  background: #000000;
+  overflow-x: clip;
+}
+
+.mone-hero-v2:before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  right: 4%;
+  width: min(560px, 85vw);
+  height: min(560px, 85vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(123, 19, 255, 0.24) 0%,
+    rgba(255, 130, 243, 0.08) 42%,
+    transparent 70%
+  );
+  filter: blur(42px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mone-hero-v2 .mone-container {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 991.98px) {
+  .mone-hero-v2 {
+    padding-top: 86px;
+  }
+}
+
+/*------------------------------------------------
+  3. Left Column: Status Pill, Headline, Bio, CTA, Connect & Horizontal Stats
+-------------------------------------------------*/
+.mone-hero-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px;
+  margin-bottom: 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.86);
+  font-family: "Mone Open Sans", "Open Sans", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.mone-hero-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  flex-shrink: 0;
+  -webkit-animation: mone-status-pulse 2.2s ease-in-out infinite;
+  animation: mone-status-pulse 2.2s ease-in-out infinite;
+}
+
+.mone-hero-v2-title {
+  font-family: "Mone Outfit", "Outfit", sans-serif;
+  font-size: clamp(2.65rem, 4.8vw, 4.65rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin-bottom: 22px;
+}
+
+.mone-hero-v2-title .mone-stroke-text {
+  color: #ffffff;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke-width: 1.3px;
+  -webkit-text-stroke-color: #ffffff;
+}
+
+.mone-hero-v2-title .mone-text-gradient {
+  background: linear-gradient(90deg, #ff82f3 0%, #a855f7 48%, #7b13ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.mone-hero-v2-bio {
+  font-family: "Mone Open Sans", "Open Sans", sans-serif;
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.74);
+  max-width: 580px;
+  margin-bottom: 28px;
+}
+
+.mone-hero-v2-name {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.mone-hero-v2-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.mone-hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #a855f7 0%, #7b13ff 55%, #5b0ec9 100%);
+  color: #ffffff;
+  font-family: "Mone Outfit", "Outfit", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(123, 19, 255, 0.38);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s ease,
+              filter 0.28s ease;
+}
+
+.mone-hero-btn-primary:hover,
+.mone-hero-btn-primary:focus {
+  color: #ffffff;
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 14px 36px rgba(168, 85, 247, 0.52);
+  filter: brightness(1.08);
+}
+
+.mone-hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-family: "Mone Outfit", "Outfit", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.28s ease,
+              border-color 0.28s ease;
+}
+
+.mone-hero-btn-secondary:hover,
+.mone-hero-btn-secondary:focus {
+  color: #ffffff;
+  transform: translate3d(0, -3px, 0);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 130, 243, 0.45);
+}
+
+.mone-hero-v2-connect {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 0;
+}
+
+.mone-hero-v2-connect-label {
+  font-family: "Mone Outfit", "Outfit", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.mone-hero-v2-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px 24px;
+  width: 100%;
+  max-width: 470px;
+  margin: 18px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.mone-hero-v2-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mone-hero-v2-stat:hover {
+  transform: translate3d(0, -3px, 0);
+}
+
+.mone-hero-v2-stat-num {
+  font-family: "Mone Outfit", "Outfit", sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.mone-hero-v2-stat-label {
+  font-family: "Mone Open Sans", "Open Sans", sans-serif;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.58);
+  margin: 0;
+}
+
+/*------------------------------------------------
+  4. Right Column: Avatar Orbital Stage & Floating 2D Tech Pills/Cards
+-------------------------------------------------*/
+.mone-hero-v2-stage {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  min-height: 365px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mone-hero-v2-stage:before {
+  content: '';
+  position: absolute;
+  width: 345px;
+  height: 345px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+  z-index: 0;
+  -webkit-animation: mone-orbit-spin 34s linear infinite;
+  animation: mone-orbit-spin 34s linear infinite;
+}
+
+.mone-hero-v2 .mone-hero-avatar .mone-hero-avatar-img {
+  width: 240px;
+  height: 240px;
+}
+
+@media (min-width: 1200px) {
+  .mone-hero-v2 .mone-hero-avatar .mone-hero-avatar-img {
+    width: 256px;
+    height: 256px;
+  }
+}
+
+.mone-orbit-chip {
+  position: absolute;
+  z-index: 5;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(18, 20, 26, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: "Mone Outfit", "Outfit", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(123, 19, 255, 0.14);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mone-orbit-chip:hover {
+  border-color: rgba(255, 130, 243, 0.5);
+  box-shadow: 0 12px 30px rgba(123, 19, 255, 0.3);
+}
+
+.mone-chip-python {
+  top: 2%;
+  left: 34%;
+  -webkit-animation: mone-chip-float-a 4.8s ease-in-out infinite;
+  animation: mone-chip-float-a 4.8s ease-in-out infinite;
+}
+
+.mone-chip-owl {
+  top: 43%;
+  right: 0;
+  -webkit-animation: mone-chip-float-b 5.4s ease-in-out infinite;
+  animation: mone-chip-float-b 5.4s ease-in-out infinite;
+}
+
+.mone-chip-xml {
+  top: 47%;
+  left: 0;
+  -webkit-animation: mone-chip-float-b 5.1s ease-in-out 0.4s infinite;
+  animation: mone-chip-float-b 5.1s ease-in-out 0.4s infinite;
+}
+
+.mone-chip-odoo {
+  bottom: 2%;
+  right: 14%;
+  -webkit-animation: mone-chip-float-a 5.6s ease-in-out 0.2s infinite;
+  animation: mone-chip-float-a 5.6s ease-in-out 0.2s infinite;
+}
+
+.mone-orbit-card {
+  position: absolute;
+  z-index: 5;
+  border-radius: 12px;
+  background: rgba(16, 18, 24, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), 0 0 20px rgba(123, 19, 255, 0.14);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.mone-card-latest {
+  top: 6%;
+  right: 0;
+  max-width: 195px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 130, 243, 0.24);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  -webkit-animation: mone-chip-float-b 6s ease-in-out 0.1s infinite;
+  animation: mone-chip-float-b 6s ease-in-out 0.1s infinite;
+}
+
+.mone-card-latest:hover,
+.mone-card-latest:focus {
+  border-color: rgba(255, 130, 243, 0.6);
+  box-shadow: 0 18px 40px rgba(123, 19, 255, 0.28);
+}
+
+.mone-card-kicker {
+  font-family: "Mone Open Sans", "Open Sans", sans-serif;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.mone-card-title {
+  font-family: "Mone Outfit", "Outfit", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mone-card-code {
+  bottom: 4%;
+  left: 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(123, 19, 255, 0.3);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+  -webkit-animation: mone-chip-float-a 6.2s ease-in-out 0.3s infinite;
+  animation: mone-chip-float-a 6.2s ease-in-out 0.3s infinite;
+}
+
+.mone-code-line {
+  display: block;
+}
+
+.mone-code-indent {
+  padding-left: 14px;
+}
+
+.mone-code-kw {
+  color: #c792ea;
+}
+
+.mone-code-cls {
+  color: #82aaff;
+}
+
+.mone-code-str {
+  color: #80cbc4;
+}
+
+@media (max-width: 991.98px) {
+  .mone-hero-v2-stage {
+    margin-top: 12px;
+    min-height: 330px;
+  }
+  .mone-hero-v2-stage:before {
+    width: 320px;
+    height: 320px;
+  }
+  .mone-hero-v2 .mone-hero-avatar .mone-hero-avatar-img {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .mone-hero-v2-stage {
+    min-height: 330px;
+  }
+  .mone-hero-v2-stage:before {
+    width: 270px;
+    height: 270px;
+  }
+  .mone-hero-v2 .mone-hero-avatar .mone-hero-avatar-img {
+    width: 196px;
+    height: 196px;
+  }
+  .mone-orbit-chip {
+    padding: 5px 10px;
+    font-size: 0.72rem;
+  }
+  .mone-chip-python {
+    top: 3%;
+    left: 28%;
+  }
+  .mone-card-latest {
+    top: 8%;
+    right: 2%;
+    max-width: 155px;
+    padding: 8px 10px;
+  }
+  .mone-card-code {
+    bottom: 6%;
+    left: 2%;
+    padding: 8px 10px;
+    font-size: 0.64rem;
+  }
+  .mone-chip-odoo {
+    bottom: 4%;
+    right: 6%;
+  }
+}
+
+/*------------------------------------------------
+  5. Bottom Infinite Skills Marquee Ticker
+-------------------------------------------------*/
+.mone-hero-marquee {
+  position: relative;
+  width: 100%;
+  margin-top: 38px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.015);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.mone-hero-marquee-track {
+  display: flex;
+  width: max-content;
+  -webkit-animation: mone-marquee-scroll 28s linear infinite;
+  animation: mone-marquee-scroll 28s linear infinite;
+}
+
+.mone-hero-marquee:hover .mone-hero-marquee-track {
+  animation-play-state: paused;
+}
+
+.mone-hero-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding-right: 36px;
+}
+
+.mone-hero-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: "Mone Outfit", "Outfit", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.58);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.mone-hero-marquee-item:before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 130, 243, 0.65);
+  flex-shrink: 0;
+}
+
+.mone-hero-marquee-item:hover {
+  color: #ffffff;
+}
+
+/*------------------------------------------------
+  6. Reduced Motion & Odoo Editor Safety
+-------------------------------------------------*/
+.mone-portfolio-body.editor_enable .mone-hero-v2 .mone-hero-status-dot,
+.mone-portfolio-body.editor_enable .mone-hero-v2-stage:before,
+.mone-portfolio-body.editor_enable .mone-orbit-chip,
+.mone-portfolio-body.editor_enable .mone-orbit-card,
+.mone-portfolio-body.editor_enable .mone-hero-marquee-track {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mone-portfolio-body .mone-hero-v2 .mone-hero-status-dot,
+  .mone-portfolio-body .mone-hero-v2-stage:before,
+  .mone-portfolio-body .mone-orbit-chip,
+  .mone-portfolio-body .mone-orbit-card,
+  .mone-portfolio-body .mone-hero-marquee-track {
+    animation: none !important;
+  }
+}

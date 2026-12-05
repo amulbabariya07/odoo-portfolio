@@ -9,6 +9,7 @@
                 <field name="name"/>
                 <field name="email"/>
                 <field name="phone"/>
+                <field name="subject"/>
                 <field name="state" widget="badge" decoration-info="state == 'new'" decoration-success="state == 'done'" decoration-warning="state == 'in_progress'"/>
                 <field name="create_date"/>
             </list>
@@ -33,9 +34,12 @@
                         <group>
                             <field name="email" widget="email"/>
                             <field name="phone" widget="phone"/>
+                            <field name="subject"/>
                         </group>
                         <group>
                             <field name="create_date" readonly="1"/>
+                            <field name="source_ip"/>
+                            <field name="source_page"/>
                             <field name="attachment_ids" widget="many2many_binary"/>
                         </group>
                     </group>
