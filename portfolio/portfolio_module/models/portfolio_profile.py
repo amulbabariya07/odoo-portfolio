@@ -9,8 +9,8 @@ class PortfolioProfile(models.Model):
         """Fill the website numbers used by the new design, only where they are still empty."""
         defaults = {
             'brand_name': 'Amul',
-            'years_experience_display': '2+',
-            'worldwide_clients': '900',
+            'years_experience_display': '3+',
+            'worldwide_clients': '19',
             'footer_text': 'Freelance Odoo Developer',
         }
         for profile in self.sudo().search([]):

@@ -6677,26 +6677,26 @@ footer a:hover {
     html.mpin .a-body {
         grid-template-columns: minmax(0, 1fr);
         align-content: start;
-        gap: 14px;
-        margin-top: 14px
+        gap: 12px;
+        margin-top: 10px
     }
 
     html.mpin .l-bar {
-        padding: 9px 14px
+        padding: 8px 14px
     }
 
     html.mpin .l-grid {
-        gap: 10px 6px;
-        padding: 14px
+        gap: 8px 6px;
+        padding: 12px
     }
 
     html.mpin .l-app {
-        gap: 5px
+        gap: 4px
     }
 
     html.mpin .l-app .oi {
-        width: clamp(36px, 9vw, 52px);
-        padding: 7px;
+        width: clamp(32px, 8.5vw, 46px);
+        padding: 6px;
         border-radius: 11px
     }
 
